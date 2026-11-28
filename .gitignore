@@ -16,6 +16,8 @@ sim/coverage/
 sim/regression_*.txt
 sim/regress_resumen.txt
 sim/AN.DB/
+sim/vdCovLog/
+sim/dbg*
 
 # Archivos de bloqueo de LibreOffice
 .~lock*
