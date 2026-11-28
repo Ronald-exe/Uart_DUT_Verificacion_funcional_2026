@@ -89,8 +89,10 @@ regress_all:
 cov_hier.cfg:
 	echo "+tree tb_top.dut" > $@
 
+# Si existe exclusiones.el (hecho en Verdi, con un comentario por cada exclusion), URG lo aplica al armar el reporte
+# las exclusiones no cambian la simulacion, solo dicen que items inalcanzables no se cuentan (seccion 6 del enunciado)
 cov:
-	urg -full64 -dir simv.vdb -dbname merged -report cov_report -format both
+	urg -full64 -dir simv.vdb -dbname merged -report cov_report -format both $(if $(wildcard exclusiones.el),-elfile exclusiones.el)
 
 verdi:
 	verdi -dbdir simv.daidir -ssf waves.fsdb &

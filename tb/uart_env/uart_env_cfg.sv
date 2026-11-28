@@ -256,6 +256,7 @@ class uart_env_cfg extends uvm_object;
     read_uint("UART_SW_RST_PCT", sw.rst_pct);
     read_uint("UART_WB_DELAY_MAX", wb.delay_max);
     read_uint("UART_WB_STB_DELAY_MAX", wb.stb_delay_max);
+    read_uint("UART_WB_IDLE_MIN", wb.idle_min);
     read_uint("UART_WB_SEL_ODD_PCT", wb.sel_odd_pct);
     read_uint("UART_SER_BURST_MIN", ser.burst_min);
     read_uint("UART_SER_BURST_MAX", ser.burst_max);

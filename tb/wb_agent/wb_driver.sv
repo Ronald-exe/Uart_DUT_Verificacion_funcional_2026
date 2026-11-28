@@ -61,6 +61,11 @@ task drive_item(wb_item it);
     // 6. bajar cyc y stb: termina el acceso
     cfg.vif.drv_cb.cyc <= 1'b0;
     cfg.vif.drv_cb.stb <= 1'b0;
+
+    // 7. dejamos el bus libre idle_min ciclos (BUG-08)
+    //si el siguiente acceso llega muy pegado, la maquina de ack del DUT (uart_wb.v) todavia tiene wre en 0:
+    //da ack pero no escribe ni lee. Con +UART_WB_IDLE_MIN=0 se reproduce el BUG
+    repeat (cfg.idle_min) @(cfg.vif.drv_cb);
 endtask
 
 

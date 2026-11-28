@@ -361,7 +361,8 @@ class uart_main_vseq extends uvm_sequence;
   //se hace una sola vez, al final de la prueba, asi despues no hay que reconfigurar ni resincronizar nada
   //Pasos:
   //  1. se manda UN caracter, TX o RX al azar
-  //  2. se espera un momento al azar DENTRO de ese caracter (nunca al final), asi el reset siempre lo corta
+  //  2. se espera un momento al azar dentro de los bits de DATOS del caracter, asi el reset siempre lo corta
+  //     (si cayera cerca de la parada, el monitor ya lo habria publicado como un caracter completo)
   //  3. reset con el candado del bus tomado, asi ningun acceso Wishbone queda a medias
   //  4. el espejo del RAL vuelve a sus valores de reset, igual que el DUT
   //  5. se esperan 2 caracteres para que los monitores terminen el caracter cortado (el scoreboard lo ignora)
@@ -373,14 +374,14 @@ class uart_main_vseq extends uvm_sequence;
     //1. y 2.
     if ($urandom_range(1, 0)) begin
       access(1, 0, $urandom_range(255, 0), ignored); //TX: un byte a THR
-      repeat ($urandom_range(char_cycles() - cfg.ser.bit_cycles(), cfg.ser.bit_cycles())) @(cfg.wb.vif.drv_cb);
+      repeat ($urandom_range((1 + cfg.ser.n_bits()) * cfg.ser.bit_cycles(), cfg.ser.bit_cycles())) @(cfg.wb.vif.drv_cb);
     end else begin
       fork
         send_rx(1);                                  //RX: un caracter por srx (sin esperar a que termine)
       join_none
       while (cfg.ser.vif.mon_cb.srx !== 1'b0)        //esperamos el bit de inicio (despues del silencio)
         @(cfg.ser.vif.mon_cb);
-      repeat ($urandom_range(char_cycles() - cfg.ser.bit_cycles(), 1)) @(cfg.wb.vif.drv_cb);
+      repeat ($urandom_range((1 + cfg.ser.n_bits()) * cfg.ser.bit_cycles(), 1)) @(cfg.wb.vif.drv_cb);
     end
     //3.
     `uvm_info("UART_RESET", "Reset con un caracter en camino", UVM_LOW)
