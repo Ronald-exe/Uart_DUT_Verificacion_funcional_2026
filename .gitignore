@@ -18,6 +18,8 @@ sim/regress_resumen.txt
 sim/AN.DB/
 sim/vdCovLog/
 sim/dbg*
+sim/curva_[0-9]*
+sim/curva_tests.txt
 
 # Archivos de bloqueo de LibreOffice
 .~lock*
