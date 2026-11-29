@@ -31,3 +31,10 @@ Transition 'h3->'h0 "3->0"
 CHECKSUM: "3034443515 3566577"
 INSTANCE: tb_top.dut.wb_interface
 Branch 0 "2663645408" "wb_rst_i" (5) "wb_rst_i 0,MISSING_DEFAULT,-"
+// 4. Cobertura funcional: cruce x_iir_tl de cg_iir, bin timeout x nivel de disparo 1 (inalcanzable).
+//    Con nivel 1, RDA (rf_count >= 1) esta activo siempre que hay un dato, y uart_regs.v revisa RDA antes
+//    que timeout (lineas 867-874): el IIR nunca puede mostrar timeout. Prueba: rda x uno tiene 4365 hits.
+CHECKSUM: "2070015212 166642862"
+covergroup uart_env_pkg::uart_coverage::cg_iir
+	coveritem "x_iir_tl"
+		bins {{"timeout"},{"uno"}}
