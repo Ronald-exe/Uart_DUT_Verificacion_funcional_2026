@@ -1,11 +1,11 @@
 
 //En este archivo esta toda la configuracion del ambiente: los knobs y la funcion que lee los plusargs
 //Los knobs se separan en grupos, cada uno en su propia clase, asi cada ajuste tiene un lugar claro:
-//  uart_line_cfg: formato de la linea (LCR y DL)
-//  uart_ctrl_cfg: registros de control (FCR, IER y MCR)
-//  uart_sw_cfg:   lo que hace el software (escribir THR y atender lo que llega)
-//  uart_scb_cfg:  lo que necesita el scoreboard (la lista de BUG dispensados)
-//  uart_env_cfg:  junta a todos los anteriores y a los cfg de los agentes
+//uart_line_cfg: formato de la linea (LCR y DL)
+//uart_ctrl_cfg: registros de control (FCR, IER y MCR)
+//uart_sw_cfg:   lo que hace el software (escribir THR y atender lo que llega)
+//uart_scb_cfg:  lo que necesita el scoreboard (la lista de BUG dispensados)
+//uart_env_cfg:  junta a todos los anteriores y a los cfg de los agentes
 //Todos son elecciones al correr, el mismo DUT compilado sirve para todas las semillas
 
 //uart_line_cfg: knobs del formato de la linea

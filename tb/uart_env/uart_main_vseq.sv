@@ -361,11 +361,17 @@ class uart_main_vseq extends uvm_sequence;
   //se hace una sola vez, al final de la prueba, asi despues no hay que reconfigurar ni resincronizar nada
   //Pasos:
   //  1. se manda UN caracter, TX o RX al azar
-  //  2. se espera un momento al azar dentro de los bits de DATOS del caracter, asi el reset siempre lo corta
-  //     (si cayera cerca de la parada, el monitor ya lo habria publicado como un caracter completo)
+  //  2. se espera un momento al azar desde el bit de inicio hasta un cuarto del bit de parada, asi el reset siempre lo corta
+  //     (incluye la paridad y el inicio de la parada para cubrir esos estados de la FSM; el monitor publica el caracter
+  //      a la mitad de la parada, asi que el reset siempre llega antes y el caracter nunca sale completo)
   //  3. reset con el candado del bus tomado, asi ningun acceso Wishbone queda a medias
   //  4. el espejo del RAL vuelve a sus valores de reset, igual que el DUT
   //  5. se esperan 2 caracteres para que los monitores terminen el caracter cortado (el scoreboard lo ignora)
+  //Ultimo ciclo donde puede caer el reset: inicio + datos + paridad + un cuarto de la parada
+  function int unsigned last_cut();
+    return (1 + cfg.ser.n_bits() + int'(cfg.ser.pen)) * cfg.ser.bit_cycles() + cfg.ser.bit_cycles() / 4;
+  endfunction
+
   task reset_with_traffic();
     uart_hw_reset_seq rst_seq;
     bit [7:0] ignored;
@@ -374,14 +380,14 @@ class uart_main_vseq extends uvm_sequence;
     //1. y 2.
     if ($urandom_range(1, 0)) begin
       access(1, 0, $urandom_range(255, 0), ignored); //TX: un byte a THR
-      repeat ($urandom_range((1 + cfg.ser.n_bits()) * cfg.ser.bit_cycles(), cfg.ser.bit_cycles())) @(cfg.wb.vif.drv_cb);
+      repeat ($urandom_range(last_cut(), cfg.ser.bit_cycles())) @(cfg.wb.vif.drv_cb);
     end else begin
       fork
         send_rx(1);                                  //RX: un caracter por srx (sin esperar a que termine)
       join_none
       while (cfg.ser.vif.mon_cb.srx !== 1'b0)        //esperamos el bit de inicio (despues del silencio)
         @(cfg.ser.vif.mon_cb);
-      repeat ($urandom_range((1 + cfg.ser.n_bits()) * cfg.ser.bit_cycles(), 1)) @(cfg.wb.vif.drv_cb);
+      repeat ($urandom_range(last_cut(), 1)) @(cfg.wb.vif.drv_cb);
     end
     //3.
     `uvm_info("UART_RESET", "Reset con un caracter en camino", UVM_LOW)

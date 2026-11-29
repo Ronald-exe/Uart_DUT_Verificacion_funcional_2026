@@ -9,6 +9,7 @@ package wb_pkg;
   `include "wb_item.sv"       //no usa a nadie
   `include "wb_agent_cfg.sv"  //no usa a nadie
   `include "wb_driver.sv"     //usa wb_item y wb_agent_cfg
+  `include "wb_driver_log.sv" //hereda de wb_driver (solo se usa con +uvm_set_type_override)
   `include "wb_monitor.sv"    //usa wb_item y wb_agent_cfg
   `include "wb_agent.sv"      //usa driver y monitor
 

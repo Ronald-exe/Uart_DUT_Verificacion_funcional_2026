@@ -37,7 +37,8 @@ endtask
 
 
 //Hacemos el acceso al al Wishbone
-task drive_item(wb_item it);
+//es virtual para que una clase hija (ej. wb_driver_log) la pueda cambiar y run_phase use la de la hija
+virtual task drive_item(wb_item it);
     //esperamos el dalay entre ciclos (1)
     repeat (it.delay) @(cfg.vif.drv_cb); //espera los flacos de reloj cb = clocking block
     // 2. subir cyc y poner los datos del acceso
