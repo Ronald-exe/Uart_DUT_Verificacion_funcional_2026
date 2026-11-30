@@ -15,7 +15,7 @@ class uart_hw_reset_seq extends uvm_reg_hw_reset_seq;
 
   //reset_blk es la funcion que UVM llama para aplicar el reset, aqui subimos rst 5 ciclos
   //se cambia en el flanco de bajada para no chocar con el muestreo del bus en el flanco de subida
-  //solo se usa antes del trafico porque los agentes no se recuperan de un caracter cortado a la mitad
+  //la usan el preambulo del RAL y el reset final con un caracter en camino (reset_with_traffic)
   virtual task reset_blk(uvm_reg_block blk);
     if (vif == null)
       `uvm_fatal("UART_RESET_VIF", "Reset fisico sin wb_if")

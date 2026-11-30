@@ -83,7 +83,7 @@ class uart_reg_block extends uvm_reg_block;
     MCR.add_hdl_path_slice("mcr",     0, 5); //reg [4:0] mcr
     MSR.add_hdl_path_slice("msr",     0, 8); //reg [7:0] msr
     SCR.add_hdl_path_slice("scratch", 0, 8); //reg [7:0] scratch
-    //DLL y DLM son la mitad de reg [15:0] dl, su puerta trasera queda para E3 porque en E2 no se prueban
+    //DLL y DLM son la mitad de reg [15:0] dl, no tienen puerta trasera porque se revisan releyendolos en program_uart
 
     //4. lock_model cierra el modelo: ya no se pueden agregar registros y UVM calcula las direcciones
     lock_model();

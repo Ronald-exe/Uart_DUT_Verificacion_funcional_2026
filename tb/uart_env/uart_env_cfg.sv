@@ -21,7 +21,7 @@ class uart_line_cfg extends uvm_object;
   int unsigned dl_fast_max = 16;    //limite de la zona rapida (1 a 16)
   int unsigned dl_max = 65535;      //DL maximo posible
   int unsigned dl_tail_pct = 2;     //porcentaje de la zona lenta (17 a dl_max)
-  int unsigned bc_pct = 5;          //porcentaje de break TX, es de LCR por eso va aqui (en E2 da error si se activa)
+  int unsigned bc_pct = 5;          //porcentaje de break TX, es de LCR por eso va aqui
   //Pesos de cada opcion, el orden del arreglo es fijo porque la posicion elegida va directo a los bits de LCR
   //un peso en 0 quita esa opcion
   int unsigned wls_w[] = '{1,1,1,1};     //largo: 5, 6, 7 y 8 bits
@@ -98,8 +98,7 @@ class uart_sw_cfg extends uvm_object;
   int unsigned tx_data_min = 0;     //dato minimo que se escribe en THR
   int unsigned tx_data_max = 255;   //dato maximo que se escribe en THR
   //El retraso de atencion se mide en tiempos de caracter, asi sigue teniendo sentido si cambian los baudios
-  //el retraso, las lecturas ciegas, los accesos al azar, el reset y la reconfiguracion con trafico estan bloqueados en E2
-  //porque el scoreboard todavia no sabe revisarlos
+  //la reconfiguracion con trafico no esta implementada (si se activa da error, ver unsupported)
   int unsigned service_delay_min = 0;
   int unsigned service_delay_max = 20;
   int unsigned blind_read_pct = 5;   //porcentaje de leer RBR sin mirar LSR
@@ -169,7 +168,7 @@ class uart_env_cfg extends uvm_object;
   //tambien evita que alguien se meta en medio mientras se programa DLAB
   semaphore bus_lock;
 
-  //Knobs de errores del plan, se dejan visibles pero si se activan da error hasta que el estimulo y el chequeo esten listos (E3)
+  //Knobs de errores del plan; STOP2 y baudios no estan implementados y dan error si se activan
   int unsigned ser_parity_err_pct = 5;
   int unsigned ser_frame_err_pct = 5;
   int unsigned ser_break_pct = 3;
@@ -348,7 +347,7 @@ class uart_env_cfg extends uvm_object;
     require(timeout_cycles > 0, "UART_TIMEOUT_CYCLES debe ser positivo");
 
     //5. Lista de lo que todavia no esta implementado, si alguno no esta en 0 la prueba se detiene
-    //el caso sim/args/base.args los pone en 0, cada linea se quita cuando su soporte este listo (E3)
+    //los casos .args los ponen en 0; quedan como trabajo futuro
     unsupported(sw.recfg_pct, "Reconfiguracion durante trafico");
     unsupported(wb.sel_odd_pct, "Seleccion WB irregular");
     unsupported(ser_stop2_err_pct, "Inyeccion STOP2");

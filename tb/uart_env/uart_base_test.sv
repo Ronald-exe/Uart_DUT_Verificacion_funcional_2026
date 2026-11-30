@@ -102,7 +102,7 @@ class uart_base_test extends uvm_test;
     reports = uvm_report_server::get_server();
     if ((reports.get_severity_count(UVM_ERROR) == 0) &&
         (reports.get_severity_count(UVM_FATAL) == 0))
-      `uvm_info("UART_E2_PASS", "Sin errores en el alcance E2: reset RAL y datos normales TX/RX", UVM_NONE)
+      `uvm_info("UART_E2_PASS", "Sin errores: la prueba paso", UVM_NONE)
     else
       `uvm_info("UART_E2_FAIL", "Hay errores: revisar los reportes UVM anteriores", UVM_NONE)
   endfunction

@@ -93,8 +93,8 @@ class uart_scoreboard extends uvm_scoreboard;
       4'b0001: index = 3;
       4'b1111: index = 0; //registros de debug (direcciones 8 y 12): no se comparan, solo se leen
       default: begin
-        //en E2 solo se usan sel con un bit en 1, un sel raro aqui seria un error
-        `uvm_error("SCB_SEL", "El modelo E2 requiere un SEL one-hot")
+        //el ambiente solo usa sel con un bit en 1 (sel irregular no esta implementado)
+        `uvm_error("SCB_SEL", "El modelo requiere un SEL one-hot")
         index = 0;
       end
     endcase
@@ -143,9 +143,9 @@ class uart_scoreboard extends uvm_scoreboard;
       traffic_seen = 1;
       tx_queue.push_back(character_mask(data));
       tx_writes++;
-      //la FIFO TX es de 16 (17 contando el que se esta transmitiendo), en E2 no se modela llenarla
+      //la FIFO TX es de 16 (17 contando el que se esta transmitiendo), no se modela llenarla
       if (tx_queue.size() > 17)
-        `uvm_error("SCB_TX_OVERFLOW", "Trafico fuera del modelo de datos normal E2")
+        `uvm_error("SCB_TX_OVERFLOW", "Trafico fuera del modelo: la FIFO TX no se llena a proposito")
     end else if (index == 2) begin
       //escritura a FCR: guardamos el nivel de disparo y si pide limpiar una FIFO, tambien limpiamos su cola
       //solo se usa al configurar, limpiar con trafico necesita un modelo mas completo
@@ -430,7 +430,7 @@ class uart_scoreboard extends uvm_scoreboard;
       #1ps;
       cycle++;
       //Con reset activo botamos todo lo pendiente y volvemos LCR a su valor de reset
-      //los totales no se reinician porque en E2 no hay reset en medio del trafico
+      //los totales no se reinician: el reset final se descuenta con tx_cut y cut_by_reset
       if (cfg.wb.vif.rst !== 1'b0) begin
         //lo que estaba esperando salir por stx lo corta el reset: se cuenta como cortado, no como error
         tx_cut += tx_queue.size();

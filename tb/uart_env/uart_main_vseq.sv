@@ -124,7 +124,7 @@ class uart_main_vseq extends uvm_sequence;
   endtask
 
   //Configura el UART: elige un formato y lo deja fijo toda la corrida
-  //cambiarlo a la mitad de un caracter necesita mas manejo en el driver, los monitores y el scoreboard (eso es E3)
+  //reconfigurar con trafico no esta implementado (trabajo futuro)
   task program_uart();
     bit [7:0] result;
     bit [7:0] fcr;
@@ -205,7 +205,7 @@ class uart_main_vseq extends uvm_sequence;
   endtask
 
   //Trafico TX: escribe bytes en THR para que el DUT los transmita (el driver serie no maneja stx)
-  //antes de cada escritura espera THRE (LSR[5]), en E2 se prueba trafico normal y no llenar la FIFO TX a proposito
+  //antes de cada escritura espera THRE (LSR[5]), asi no se llena la FIFO TX a proposito
   task send_tx(int unsigned count);
     bit [7:0] lsr;
     bit [7:0] ignored;
