@@ -140,6 +140,12 @@ En cuanto al flujo de una transacción, este es el mismo que se planteó en el p
 
 La regresión se corre con el comando \texttt{make regress\_all SEEDS=20}, el cual corre los 9 casos de la lista \texttt{CASES} con 20 semillas cada uno, mientras que la línea base y el caso de reset largo se corren aparte con \texttt{make regress CASE=base SEEDS=200} y \texttt{make regress CASE=reset SEEDS=100}. En la Tabla~\ref{tab:regresion} se muestran los resultados de la corrida final, con lo que ejercita cada caso, la cantidad de semillas que se corrieron y cuántas de ellas pasaron.
 
+
+
+Como se observa en la Tabla~\ref{tab:regresion}, todos los casos pasan con excepción del caso de lecturas ciegas, el cual falla en las 5 semillas, sin embargo, esto es lo esperado ya que reproduce el BUG-07.
+
+Es importante destacar que cada caso dispensa los BUG que reproduce por medio de un knob del scoreboard (\texttt{+UART\_SCB\_WAIVE\_BUGS}), de esta forma, un BUG que ya se conoce se reporta como \texttt{UVM\_WARNING} y el modelo sigue al RTL, pero si la lista se deja vacía, el mismo caso termina con \texttt{UVM\_ERROR}. En otras palabras, cada BUG se puede reproducir con un solo comando, tal y como se muestra en la Sección~\ref{sec:bugs}.
+\newpage
 \begin{table}[!htb]
 \centering
 \caption{Resultados de la regresión final}
@@ -162,10 +168,6 @@ Caso & Qué ejercita & Semillas & Pasaron \\ \hline
 Total & & 445 & 440 \\ \hline
 \end{tabular}
 \end{table}
-
-Como se observa en la Tabla~\ref{tab:regresion}, todos los casos pasan con excepción del caso de lecturas ciegas, el cual falla en las 5 semillas, sin embargo, esto es lo esperado ya que reproduce el BUG-07.
-
-Es importante destacar que cada caso dispensa los BUG que reproduce por medio de un knob del scoreboard (\texttt{+UART\_SCB\_WAIVE\_BUGS}), de esta forma, un BUG que ya se conoce se reporta como \texttt{UVM\_WARNING} y el modelo sigue al RTL, pero si la lista se deja vacía, el mismo caso termina con \texttt{UVM\_ERROR}. En otras palabras, cada BUG se puede reproducir con un solo comando, tal y como se muestra en la Sección~\ref{sec:bugs}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -355,7 +357,7 @@ Los huecos que quedan después de las exclusiones se clasificaron según las cat
 \begin{tabular}{|L{3.8cm}|c|L{3.6cm}|}
 \hline
 Hueco & Cat. & Cómo cubrirlo \\ \hline
-FSM del receptor y del transmisor: salidas a reposo que ocurren después del primer cuarto de la parada & b & Reset en cualquier punto del carácter, contando en el scoreboard el carácter cortado \\ \hline
+FSM del receptor: \texttt{sr\_ca\_lc\_parity} y \texttt{sr\_check\_parity}$\rightarrow$\allowbreak \texttt{sr\_idle}; FSM del transmisor: \texttt{s\_pop\_byte} y \texttt{s\_send\_start}$\rightarrow$\allowbreak \texttt{s\_idle} & a & Caso de reset con más semillas, o reset ciclo a ciclo al inicio del carácter TX \\ \hline
 Receptor: \texttt{sr\_push}$\rightarrow$\texttt{sr\_rec\_start} & a & Caso con silencio 0 entre caracteres \\ \hline
 \texttt{wbstate}: 1$\rightarrow$0 & b & Reset asíncrono al azar durante el tráfico \\ \hline
 Toggle de \texttt{dl[15:6]} & b & Caso con divisores grandes y pocos caracteres \\ \hline
@@ -368,13 +370,11 @@ Toggle de \texttt{dl[15:6]} & b & Caso con divisores grandes y pocos caracteres 
 \end{tabular}
 \end{table}
 
-En cuanto a la categoría b, las salidas a reposo que faltan en las FSM del receptor y del transmisor solo ocurren con un reset después del primer cuarto del bit de parada, sin embargo, el reset final llega a lo sumo hasta ese punto para que el monitor no publique el carácter cortado. De manera similar, la transición de 1 a 0 de la máquina del Wishbone requiere un reset en medio de un acceso, el cual tampoco se aplica durante el tráfico.
+En cuanto a la categoría b, la transición de 1 a 0 de la máquina del Wishbone no se cubre debido a que requiere un reset en medio de un acceso, el cual no se aplica durante el tráfico. Por otro lado, el toggle de los bits altos del divisor no se cubre debido a que los divisores llegan hasta 40, para que la simulación no tarde horas, mientras que el default del \texttt{case} de selección de bytes y su bin de cobertura no se cubren ya que el knob de \texttt{sel} irregular no está implementado. Asimismo, la escritura con la FIFO TX llena no ocurre debido a que las ráfagas TX esperan a que haya espacio y nunca escriben 17 o más caracteres seguidos. Adicionalmente, LSR y MSR son de solo lectura y no se escriben, y DLAB = 1 solo dura lo que tarda la programación de DL, por lo cual no se dan accesos a otros registros ni lecturas de LSR con DLAB = 1.
 
-Por otro lado, el toggle de los bits altos del divisor no se cubre debido a que los divisores llegan hasta 40, para que la simulación no tarde horas, mientras que el default del \texttt{case} de selección de bytes y su bin de cobertura no se cubren ya que el knob de \texttt{sel} irregular no está implementado. Asimismo, la escritura con la FIFO TX llena no ocurre debido a que las ráfagas TX esperan a que haya espacio y nunca escriben 17 o más caracteres seguidos. Adicionalmente, LSR y MSR son de solo lectura y no se escriben, y DLAB = 1 solo dura lo que tarda la programación de DL, por lo cual no se dan accesos a otros registros ni lecturas de LSR con DLAB = 1.
+En cuanto a la categoría a, a las FSM del receptor y del transmisor les faltan cuatro salidas a reposo por reset, las cuales se muestran en la primera fila de la Tabla~\ref{tab:huecos}, esto se debe a que ocurren en estados que duran un solo ciclo de reloj o justo al comenzar el bit de inicio del transmisor, por lo cual el reset al azar tiene muy poca probabilidad de caer en ellos. Asimismo, se tiene una transición del receptor que requiere que un carácter inicie justo al terminar la parada del carácter anterior, sin silencio entre ambos. Por otro lado, en la categoría c se encuentran la rama y el toggle de dos entradas del sincronizador, las cuales son inalcanzables ya que están conectadas a constantes en el RTL, sin embargo, no se alcanzaron a excluir. Finalmente, en la categoría d se encuentran los bins de accesos pegados del covergroup de registros, los cuales no se cubren debido a que el driver deja 2 ciclos libres por el BUG-08.
 
-En cuanto a la categoría a, se tiene una transición del receptor que requiere que un carácter inicie justo al terminar la parada del carácter anterior, sin silencio entre ambos. Por otro lado, en la categoría c se encuentran la rama y el toggle de dos entradas del sincronizador, las cuales son inalcanzables ya que están conectadas a constantes en el RTL, sin embargo, no se alcanzaron a excluir. Finalmente, en la categoría d se encuentran los bins de accesos pegados del covergroup de registros, los cuales no se cubren debido a que el driver deja 2 ciclos libres por el BUG-08.
-
-Como se puede observar, la mayoría de los huecos son de categoría b, es decir, estímulos concretos que no se alcanzaron a implementar, y ninguno se puede cubrir corriendo más semillas, lo cual coincide con el comportamiento de la curva de la Fig.~\ref{fig:curva}. Es importante destacar que el hueco de los accesos pegados muestra la relación que existe entre la cobertura y los BUG, ya que el estímulo que lo cubre es justamente el que hace fallar al DUT.
+Como se puede observar, la mayoría de los huecos son de categoría b, es decir, estímulos concretos que no se alcanzaron a implementar, y, con excepción de los de categoría a, ninguno se puede cubrir corriendo más semillas, lo cual coincide con el comportamiento de la curva de la Fig.~\ref{fig:curva}. Es importante destacar que el hueco de los accesos pegados muestra la relación que existe entre la cobertura y los BUG, ya que el estímulo que lo cubre es justamente el que hace fallar al DUT.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -398,7 +398,7 @@ El grupo quedó con dos integrantes, y en esta entrega el trabajo se distribuyó
   \item Encontró y reprodujo los BUG.
   \item Corrió la regresión, la cobertura y las exclusiones.
   \end{itemize}
-\item \textbf{Alexander Sotela} (quien no llevaba el curso):
+\item \textbf{Alexander Sotela}:
   \begin{itemize}
   \item Agente de módem.
   \item Glitch en el agente serie.
