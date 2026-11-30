@@ -1,0 +1,23 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.50  97.96  95.43  91.69  82.05  93.89 100.00 
+
+
+Total modules in report: 12
+-------------------------------------------------------------------------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 75.66  88.89 --      71.43 --      66.67 --     uart_sync_flops  
+ 80.56  87.50 --      87.50 --      66.67 --     uart_tfifo       
+ 85.41  98.08 --      91.26  60.00  92.31 --     uart_wb          
+ 92.73  98.65 100.00  92.54  81.82  90.62 --     uart_transmitter 
+ 92.96  95.50 100.00  92.17  86.96  90.16 --     uart_receiver    
+ 94.22 --     --      88.43 --     --     100.00 uart_sva         
+ 95.52 100.00 --      86.56 --     100.00 --     uart_debug_if    
+ 95.85 100.00 --      91.71 --     --     --     uart_top         
+ 96.52 100.00  95.24  92.13 --      98.73 --     uart_regs        
+100.00 100.00 --     100.00 --     100.00 --     raminfr          
+100.00 100.00 --     100.00 --     100.00 --     uart_rfifo       
+--     --     --     --     --     --     --     tb_top(X)        
+

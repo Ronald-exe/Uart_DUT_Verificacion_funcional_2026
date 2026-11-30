@@ -1,0 +1,75 @@
+<session version="1.1" release="R-2020.12-SP2" timestp="2026-11-30 06:34:15 GMT">
+  <info>
+    <attr name="datetime" value="Mon Nov 30 00:34:31 2026
+"/>
+    <attr name="command" value="urg -full64 -dir simv.vdb -dbname merged -report cov_report -format both -elfile exclusiones.el"/>
+    <attr name="top_instance" value="tb_top,uvm_custom_install_verdi_recording"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="FSM" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Assert" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Line" value="530/541" />
+    <metric name="Cond" value="209/219" />
+    <metric name="Toggle" value="2206/2378" />
+    <metric name="FSM" value="32/38" />
+    <metric name="Branch" value="294/312" />
+    <metric name="Assert" value="17/17" />
+    <metric name="Group" value="96.8342%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_reg">
+      <metric name="Group" value="81.5079%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_lsr">
+      <metric name="Group" value="90%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_line_cfg">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_tx_char">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_iir">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_mcr">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_rx_char">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_fifo">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="uart_env_pkg::uart_coverage::cg_modem">
+      <metric name="Group" value="100%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+    <scorelist type="total" name="Design Hierarchy Assert">
+      <score name="Assert" value="17/17" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+    <scorelist type="total" name="Module List Assert">
+      <score name="Assert" value="17/17" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+    <scorelist type="total" name="Assertion">
+      <score name="Assert" value="17/17" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+  </scope>
+  </old_coverage>
+</session>

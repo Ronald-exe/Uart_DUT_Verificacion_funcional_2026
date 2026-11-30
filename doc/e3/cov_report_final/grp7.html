@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Group :: uart_env_pkg::uart_coverage::cg_lsr</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Group : uart_env_pkg::uart_coverage::cg_lsr</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-west">
+<div>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Group : <a href="#"  onclick="showContent('uart_env_pkg::uart_coverage::cg_lsr')">uart_env_pkg::uart_coverage::cg_lsr</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td><b>SCORE</b></td><td>WEIGHT</td><td>GOAL</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>PRINT MISSING</td></tr><tr>
+<td class="s9 cl rt"> 90.00</td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">100   </td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">64    </td>
+<td class="wht cl rt">64    </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv')">/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv</a><br clear=all>
+<br clear=all>
+</div>
+<hr>
+<br clear=all>
+<span class=repname>Summary for Group   uart_env_pkg::uart_coverage::cg_lsr
+</span>
+<br clear=all>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s9">
+<td><a href="#var_tbl_uart_env_pkg::uart_coverage::cg_lsr" >Variables</a></td>
+<td class="rt">18</td>
+<td class="rt">1</td>
+<td class="rt">17</td>
+<td class="rt">94.44 </td>
+</tr><tr class="s5">
+<td><a href="#crs_tbl_uart_env_pkg::uart_coverage::cg_lsr" >Crosses</a></td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="var_tbl_uart_env_pkg::uart_coverage::cg_lsr">Variables for Group  uart_env_pkg::uart_coverage::cg_lsr
+</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">VARIABLE</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dr"  onclick="checkLink(this)" target="detailFrame">cp_dr</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_oe"  onclick="checkLink(this)" target="detailFrame">cp_oe</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_pe"  onclick="checkLink(this)" target="detailFrame">cp_pe</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_fe"  onclick="checkLink(this)" target="detailFrame">cp_fe</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_bi"  onclick="checkLink(this)" target="detailFrame">cp_bi</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_thre"  onclick="checkLink(this)" target="detailFrame">cp_thre</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_temt"  onclick="checkLink(this)" target="detailFrame">cp_temt</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_ei"  onclick="checkLink(this)" target="detailFrame">cp_ei</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr><tr class="s5">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dlab"  onclick="checkLink(this)" target="detailFrame">cp_dlab</a></td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">50.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">2</td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="crs_tbl_uart_env_pkg::uart_coverage::cg_lsr">Crosses for Group  uart_env_pkg::uart_coverage::cg_lsr
+</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s5">
+<td><a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.x_ei_dlab"  onclick="checkLink(this)" target="detailFrame">x_ei_dlab</a></td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dr"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dr">Summary for Variable cp_dr</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_dr</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">17772581</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">467712</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_oe"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_oe">Summary for Variable cp_oe</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_oe</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">18239955</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">338</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_pe"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_pe">Summary for Variable cp_pe</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_pe</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">18240006</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">287</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_fe"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_fe">Summary for Variable cp_fe</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_fe</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">18239911</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">382</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_bi"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_bi">Summary for Variable cp_bi</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_bi</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">18240070</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">223</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_thre"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_thre">Summary for Variable cp_thre</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_thre</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">4623160</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">13617133</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_temt"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_temt">Summary for Variable cp_temt</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_temt</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">5059640</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">13180653</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_ei"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_ei">Summary for Variable cp_ei</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_ei</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">18239080</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td class="rt">1213</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dlab"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dlab">Summary for Variable cp_dlab</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s5">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">50.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for cp_dlab</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Uncovered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td><td class="alfsrt">STATUS</td></tr><tr class="s3">
+<td>[auto[1]]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td class="rt">18240293</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.x_ei_dlab"></a><span class="repname" id="inst_tag_uart_env_pkg::uart_coverage::cg_lsr.x_ei_dlab">Summary for Cross x_ei_dlab</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_ei cp_dlab<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s5">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+<td class="rt">2</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for x_ei_dlab</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Element holes</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td nowrap width=40 class="alfsrt">cp_ei</td><td class="alfsrt">cp_dlab</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td><td class="alfsrt">STATUS</td></tr><tr class="s3">
+<td align=center>*</td>
+<td>[auto[1]]</td>
+<td align=center nowrap>--</td>
+<td align=center nowrap>--</td>
+<td class="rt">2</td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td nowrap width=40 class="alfsrt">cp_ei</td><td class="alfsrt">cp_dlab</td><td>COUNT</td><td>AT LEAST</td><td class="alfsrt">STATUS</td></tr><tr class="s10">
+<td>auto[0]</td>
+<td>auto[0]</td>
+<td class="rt">18239080</td>
+<td class="rt">1</td>
+<td></td>
+</tr><tr class="s10">
+<td>auto[1]</td>
+<td>auto[0]</td>
+<td class="rt">1213</td>
+<td class="rt">1</td>
+<td></td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dr">Variable : cp_dr</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_oe">Variable : cp_oe</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_pe">Variable : cp_pe</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_fe">Variable : cp_fe</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_bi">Variable : cp_bi</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_thre">Variable : cp_thre</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_temt">Variable : cp_temt</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_ei">Variable : cp_ei</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.cp_dlab">Variable : cp_dlab</a>    </li>
+    <li>
+      <a href="#inst_tag_uart_env_pkg::uart_coverage::cg_lsr.x_ei_dlab">Cross : x_ei_dlab</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

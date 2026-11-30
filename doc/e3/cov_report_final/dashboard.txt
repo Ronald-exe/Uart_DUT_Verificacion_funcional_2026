@@ -1,0 +1,33 @@
+Dashboard
+
+Date: Mon Nov 30 00:34:32 2026
+
+User: AlexAlvarado_II26
+
+Version: R-2020.12-SP2
+Command line: urg -full64 -dir simv.vdb -dbname merged -report cov_report -format both -elfile exclusiones.el
+Number of tests: 445
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
+ 94.49  97.97  95.43  92.77  84.21  94.23 100.00  96.83 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+ 94.10  97.97  95.43  92.77  84.21  94.23 100.00 tb_top(X) 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.50  97.96  95.43  91.69  82.05  93.89 100.00 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  WEIGHT 
+ 96.83 1      
+

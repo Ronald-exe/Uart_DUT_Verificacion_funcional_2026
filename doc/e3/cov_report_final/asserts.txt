@@ -1,0 +1,48 @@
+Assertions
+
+
+Assertions by Category
+           ASSERT PROPERTIES SEQUENCES
+Total           0         17         0
+Category 0      0         17         0
+
+-------------------------------------------------------------------------------
+
+Assertions by Severity
+           ASSERT PROPERTIES SEQUENCES
+Total           0         17         0
+Severity 0      0         17         0
+
+-------------------------------------------------------------------------------
+
+Summary for Cover Properties
+             NUMBER PERCENT
+Total Number     17  100.00
+Uncovered         0    0.00
+Matches          17  100.00
+
+-------------------------------------------------------------------------------
+
+Detail Report for Cover Properties
+
+Cover Properties Matches:
+          COVER PROPERTIES           CATEGORY SEVERITY  ATTEMPTS  MATCHES  INCOMPLETE
+tb_top.dut.u_sva.c_baud_01a                 0        0 292732037  58472174          0
+tb_top.dut.u_sva.c_baud_01b                 0        0 292732037    524065          0
+tb_top.dut.u_sva.c_dr_stuck                 0        0 292732037     59802          0
+tb_top.dut.u_sva.c_lb_01                    0        0 292732037   5191527          0
+tb_top.dut.u_sva.c_lb_02                    0        0 292732037   5191487         40
+tb_top.dut.u_sva.c_lsr_lost                 0        0 292732037        41          0
+tb_top.dut.u_sva.c_mdm_01                   0        0 292732037       306          0
+tb_top.dut.u_sva.c_rx_push_pop_empty        0        0 292732037        20          0
+tb_top.dut.u_sva.c_ser_01                   0        0 292732037 234152397          0
+tb_top.dut.u_sva.c_ser_01b                  0        0 292732037      1435          0
+tb_top.dut.u_sva.c_ser_03                   0        0 292732037     57654          0
+tb_top.dut.u_sva.c_ser_04                   0        0 292732037     78194          0
+tb_top.dut.u_sva.c_wb_01                    0        0 292732037  19114263          0
+tb_top.dut.u_sva.c_wb_02a                   0        0 292732037  38228526          0
+tb_top.dut.u_sva.c_wb_02b                   0        0 292732037  19114263          0
+tb_top.dut.u_sva.c_wb_03a                   0        0 292732037  76480378          0
+tb_top.dut.u_sva.c_wb_03b                   0        0 292732037  19000111          0
+
+

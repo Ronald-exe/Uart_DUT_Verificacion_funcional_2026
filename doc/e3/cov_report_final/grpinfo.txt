@@ -1,0 +1,1428 @@
+Group : uart_env_pkg::uart_coverage::cg_reg
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_reg
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 81.51 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_reg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 23       3         20      83.33   
+Crosses   38       9         29      76.94   
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_reg
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_addr  10       0         10      100.00  100  1      1        0                    
+cp_op    2        0         2       100.00  100  1      1        0                    
+cp_dlab  2        0         2       100.00  100  1      1        2                    
+cp_sel   6        1         5       83.33   100  1      1        0                    
+cp_gap   3        2         1       33.33   100  1      1        0                    
+
+
+Crosses for Group  uart_env_pkg::uart_coverage::cg_reg
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_addr_op   18       2         16      88.89   100  1      1        0                     
+x_addr_dlab 20       7         13      65.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_addr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 10       0         10      100.00  
+
+
+User Defined Bins for cp_addr
+
+
+Bins
+
+NAME   COUNT    AT LEAST STATUS 
+dbg2   81467    1               
+dbg1   81010    1               
+regs_0 218753   1               
+regs_1 99224    1               
+regs_2 104076   1               
+regs_3 86168    1               
+regs_4 81690    1               
+regs_5 18240293 1               
+regs_6 7179     1               
+regs_7 114403   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_op
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_op
+
+
+Bins
+
+NAME      COUNT    AT LEAST STATUS 
+escritura 114152   1               
+lectura   19000111 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dlab
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_dlab
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 19112038 1               
+auto[1] 2225     1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_sel
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 6        1         5       83.33   
+
+
+User Defined Bins for cp_sel
+
+
+Uncovered bins
+
+NAME COUNT AT LEAST NUMBER STATUS 
+raro 0     1        1             
+
+
+Covered bins
+
+NAME      COUNT    AT LEAST STATUS 
+todos     162477   1               
+un_byte_8 300443   1               
+un_byte_4 18339517 1               
+un_byte_2 111255   1               
+un_byte_1 200571   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_gap
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        2         1       33.33   
+
+
+User Defined Bins for cp_gap
+
+
+Uncovered bins
+
+NAME   COUNT AT LEAST NUMBER STATUS 
+uno    0     1        1             
+pegado 0     1        1             
+
+
+Covered bins
+
+NAME  COUNT   AT LEAST STATUS 
+corto 6392430 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_addr_op
+
+
+Samples crossed: cp_addr cp_op
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              18       2         16      88.89   2       
+Automatically Generated Cross Bins 18       2         16      88.89   2       
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_addr_op
+
+
+Uncovered bins
+
+cp_addr           cp_op       COUNT AT LEAST NUMBER STATUS 
+[regs_5 , regs_6] [escritura] --    --       2             
+
+
+Covered bins
+
+cp_addr cp_op     COUNT    AT LEAST STATUS 
+dbg2    lectura   81467    1               
+dbg1    lectura   81010    1               
+regs_0  escritura 86539    1               
+regs_0  lectura   132214   1               
+regs_1  escritura 8900     1               
+regs_1  lectura   90324    1               
+regs_2  escritura 446      1               
+regs_2  lectura   103630   1               
+regs_3  escritura 1802     1               
+regs_3  lectura   84366    1               
+regs_4  escritura 445      1               
+regs_4  lectura   81245    1               
+regs_5  lectura   18240293 1               
+regs_6  lectura   7179     1               
+regs_7  escritura 16020    1               
+regs_7  lectura   98383    1               
+
+
+User Defined Cross Bins for x_addr_op
+
+
+Excluded/Illegal bins
+
+NAME          COUNT STATUS   
+escribir_dbg1 0     Excluded 
+escribir_dbg2 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_addr_dlab
+
+
+Samples crossed: cp_addr cp_dlab
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 20       7         13      65.00   7       
+
+
+Automatically Generated Cross Bins for x_addr_dlab
+
+
+Uncovered bins
+
+cp_addr                             cp_dlab   COUNT AT LEAST NUMBER STATUS 
+[dbg2 , dbg1]                       [auto[1]] --    --       2             
+[regs_2]                            [auto[1]] 0     1        1             
+[regs_4 , regs_5 , regs_6 , regs_7] [auto[1]] --    --       4             
+
+
+Covered bins
+
+cp_addr cp_dlab COUNT    AT LEAST STATUS 
+dbg2    auto[0] 81467    1               
+dbg1    auto[0] 81010    1               
+regs_0  auto[0] 217863   1               
+regs_0  auto[1] 890      1               
+regs_1  auto[0] 98334    1               
+regs_1  auto[1] 890      1               
+regs_2  auto[0] 104076   1               
+regs_3  auto[0] 85723    1               
+regs_3  auto[1] 445      1               
+regs_4  auto[0] 81690    1               
+regs_5  auto[0] 18240293 1               
+regs_6  auto[0] 7179     1               
+regs_7  auto[0] 114403   1               
+
+
+Group : uart_env_pkg::uart_coverage::cg_lsr
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_lsr
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 90.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_lsr
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 18       1         17      94.44   
+Crosses   4        2         2       50.00   
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_lsr
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_dr    2        0         2       100.00  100  1      1        2                    
+cp_oe    2        0         2       100.00  100  1      1        2                    
+cp_pe    2        0         2       100.00  100  1      1        2                    
+cp_fe    2        0         2       100.00  100  1      1        2                    
+cp_bi    2        0         2       100.00  100  1      1        2                    
+cp_thre  2        0         2       100.00  100  1      1        2                    
+cp_temt  2        0         2       100.00  100  1      1        2                    
+cp_ei    2        0         2       100.00  100  1      1        2                    
+cp_dlab  2        1         1       50.00   100  1      1        2                    
+
+
+Crosses for Group  uart_env_pkg::uart_coverage::cg_lsr
+
+
+CROSS     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_ei_dlab 4        2         2       50.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_dr
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 17772581 1               
+auto[1] 467712   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_oe
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_oe
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 18239955 1               
+auto[1] 338      1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pe
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_pe
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 18240006 1               
+auto[1] 287      1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fe
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_fe
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 18239911 1               
+auto[1] 382      1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_bi
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_bi
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 18240070 1               
+auto[1] 223      1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_thre
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_thre
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 4623160  1               
+auto[1] 13617133 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_temt
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_temt
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 5059640  1               
+auto[1] 13180653 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ei
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_ei
+
+
+Bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 18239080 1               
+auto[1] 1213     1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dlab
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        1         1       50.00   
+
+
+Automatically Generated Bins for cp_dlab
+
+
+Uncovered bins
+
+NAME      COUNT AT LEAST NUMBER STATUS 
+[auto[1]] 0     1        1             
+
+
+Covered bins
+
+NAME    COUNT    AT LEAST STATUS 
+auto[0] 18240293 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_ei_dlab
+
+
+Samples crossed: cp_ei cp_dlab
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        2         2       50.00   2       
+
+
+Automatically Generated Cross Bins for x_ei_dlab
+
+
+Element holes
+
+cp_ei cp_dlab   COUNT AT LEAST NUMBER STATUS 
+*     [auto[1]] --    --       2             
+
+
+Covered bins
+
+cp_ei   cp_dlab COUNT    AT LEAST STATUS 
+auto[0] auto[0] 18239080 1               
+auto[1] auto[0] 1213     1               
+
+
+Group : uart_env_pkg::uart_coverage::cg_line_cfg
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_line_cfg
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_line_cfg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_line_cfg
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_bc    2        0         2       100.00  100  1      1        2                    
+cp_dl    3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_bc
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_bc
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 1346  1               
+auto[1] 11    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dl
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_dl
+
+
+Bins
+
+NAME   COUNT AT LEAST STATUS 
+lento  19    1               
+rapido 447   1               
+cero   891   1               
+
+
+Group : uart_env_pkg::uart_coverage::cg_tx_char
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_tx_char
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_tx_char
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 11       0         11      100.00  
+Crosses   28       0         28      100.00  
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_tx_char
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_wls   4        0         4       100.00  100  1      1        0                    
+cp_stb   2        0         2       100.00  100  1      1        0                    
+cp_par   5        0         5       100.00  100  1      1        0                    
+
+
+Crosses for Group  uart_env_pkg::uart_coverage::cg_tx_char
+
+
+CROSS     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_stb_wls 8        0         8       100.00  100  1      1        0                     
+x_par_wls 20       0         20      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_wls
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_wls
+
+
+Bins
+
+NAME  COUNT AT LEAST STATUS 
+ocho  15130 1               
+siete 20956 1               
+seis  19804 1               
+cinco 22314 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_stb
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_stb
+
+
+Bins
+
+NAME        COUNT AT LEAST STATUS 
+dos_paradas 37460 1               
+una_parada  40744 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_par
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_par
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+fija_0  16141 1               
+fija_1  15077 1               
+par     14617 1               
+impar   15351 1               
+ninguna 17018 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_stb_wls
+
+
+Samples crossed: cp_stb cp_wls
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for x_stb_wls
+
+
+Bins
+
+cp_stb      cp_wls COUNT AT LEAST STATUS 
+dos_paradas ocho   5986  1               
+dos_paradas siete  8572  1               
+dos_paradas seis   10613 1               
+dos_paradas cinco  12289 1               
+una_parada  ocho   9144  1               
+una_parada  siete  12384 1               
+una_parada  seis   9191  1               
+una_parada  cinco  10025 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_par_wls
+
+
+Samples crossed: cp_par cp_wls
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 20       0         20      100.00          
+
+
+Automatically Generated Cross Bins for x_par_wls
+
+
+Bins
+
+cp_par  cp_wls COUNT AT LEAST STATUS 
+fija_0  ocho   1837  1               
+fija_0  siete  5242  1               
+fija_0  seis   4089  1               
+fija_0  cinco  4973  1               
+fija_1  ocho   1904  1               
+fija_1  siete  2732  1               
+fija_1  seis   5240  1               
+fija_1  cinco  5201  1               
+par     ocho   4967  1               
+par     siete  4558  1               
+par     seis   2318  1               
+par     cinco  2774  1               
+impar   ocho   4157  1               
+impar   siete  3101  1               
+impar   seis   4025  1               
+impar   cinco  4068  1               
+ninguna ocho   2265  1               
+ninguna siete  5323  1               
+ninguna seis   4132  1               
+ninguna cinco  5298  1               
+
+
+Group : uart_env_pkg::uart_coverage::cg_iir(x)
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_iir(x)
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_iir(x)
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 10       0         10      100.00  
+Crosses   7        0         7       100.00  
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_iir(x)
+
+
+VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_iir_id 6        0         6       100.00  100  1      1        0                    
+cp_tl     4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  uart_env_pkg::uart_coverage::cg_iir(x)
+
+
+CROSS    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_iir_tl 7        0         7       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_iir_id
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 6        0         6       100.00  
+
+
+User Defined Bins for cp_iir_id
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+ninguna 78969 1               
+ms      7179  1               
+thre    9590  1               
+timeout 2090  1               
+rda     5612  1               
+rls     190   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_tl
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_tl
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+catorce 22102 1               
+ocho    34528 1               
+cuatro  17252 1               
+uno     29748 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_iir_tl
+
+
+Samples crossed: cp_iir_id cp_tl
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              7        0         7       100.00          
+Automatically Generated Cross Bins 7        0         7       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for x_iir_tl
+
+
+Uncovered bins
+
+cp_iir_id cp_tl COUNT AT LEAST NUMBER STATUS   
+[timeout] [uno] 0     1        1      Excluded 
+
+
+Covered bins
+
+cp_iir_id cp_tl   COUNT AT LEAST STATUS 
+timeout   catorce 205   1               
+timeout   ocho    1494  1               
+timeout   cuatro  391   1               
+rda       catorce 8     1               
+rda       ocho    127   1               
+rda       cuatro  115   1               
+rda       uno     5362  1               
+
+
+User Defined Cross Bins for x_iir_tl
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS   
+otras 0     Excluded 
+
+
+Group : uart_env_pkg::uart_coverage::cg_mcr
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_mcr
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_mcr
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 10       0         10      100.00  
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_mcr
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_dtr   2        0         2       100.00  100  1      1        2                    
+cp_rts   2        0         2       100.00  100  1      1        2                    
+cp_out1  2        0         2       100.00  100  1      1        2                    
+cp_out2  2        0         2       100.00  100  1      1        2                    
+cp_loop  2        0         2       100.00  100  1      1        2                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_dtr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_dtr
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 206   1               
+auto[1] 239   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rts
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_rts
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 185   1               
+auto[1] 260   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_out1
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_out1
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 195   1               
+auto[1] 250   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_out2
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_out2
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 206   1               
+auto[1] 239   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_loop
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_loop
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 405   1               
+auto[1] 40    1               
+
+
+Group : uart_env_pkg::uart_coverage::cg_rx_char
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_rx_char
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_rx_char
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 17       0         17      100.00  
+Crosses   28       0         28      100.00  
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_rx_char
+
+
+VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_wls    4        0         4       100.00  100  1      1        0                    
+cp_stb    2        0         2       100.00  100  1      1        0                    
+cp_par    5        0         5       100.00  100  1      1        0                    
+cp_err    4        0         4       100.00  100  1      1        0                    
+cp_glitch 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  uart_env_pkg::uart_coverage::cg_rx_char
+
+
+CROSS     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_par_wls 20       0         20      100.00  100  1      1        0                     
+x_err_stb 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_wls
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_wls
+
+
+Bins
+
+NAME  COUNT AT LEAST STATUS 
+ocho  16165 1               
+siete 21663 1               
+seis  20760 1               
+cinco 23130 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_stb
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_stb
+
+
+Bins
+
+NAME        COUNT AT LEAST STATUS 
+dos_paradas 39910 1               
+una_parada  41808 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_par
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_par
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+fija_0  17085 1               
+fija_1  16062 1               
+par     15147 1               
+impar   15995 1               
+ninguna 17429 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_err
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_err
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+brk     232   1               
+trama   400   1               
+paridad 305   1               
+ninguno 80781 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_glitch
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_glitch
+
+
+Bins
+
+NAME       COUNT AT LEAST STATUS 
+glitch     224   1               
+sin_glitch 81494 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_par_wls
+
+
+Samples crossed: cp_par cp_wls
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 20       0         20      100.00          
+
+
+Automatically Generated Cross Bins for x_par_wls
+
+
+Bins
+
+cp_par  cp_wls COUNT AT LEAST STATUS 
+fija_0  ocho   2066  1               
+fija_0  siete  5154  1               
+fija_0  seis   4495  1               
+fija_0  cinco  5370  1               
+fija_1  ocho   1772  1               
+fija_1  siete  3068  1               
+fija_1  seis   5917  1               
+fija_1  cinco  5305  1               
+par     ocho   5623  1               
+par     siete  4613  1               
+par     seis   2215  1               
+par     cinco  2696  1               
+impar   ocho   4261  1               
+impar   siete  3496  1               
+impar   seis   4236  1               
+impar   cinco  4002  1               
+ninguna ocho   2443  1               
+ninguna siete  5332  1               
+ninguna seis   3897  1               
+ninguna cinco  5757  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_err_stb
+
+
+Samples crossed: cp_err cp_stb
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for x_err_stb
+
+
+Bins
+
+cp_err  cp_stb      COUNT AT LEAST STATUS 
+brk     dos_paradas 133   1               
+brk     una_parada  99    1               
+trama   dos_paradas 218   1               
+trama   una_parada  182   1               
+paridad dos_paradas 175   1               
+paridad una_parada  130   1               
+ninguno dos_paradas 39384 1               
+ninguno una_parada  41397 1               
+
+
+Group : uart_env_pkg::uart_coverage::cg_fifo
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_fifo
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_fifo
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   8        0         8       100.00  
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_fifo
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_oe    2        0         2       100.00  100  1      1        0                    
+cp_tl    4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  uart_env_pkg::uart_coverage::cg_fifo
+
+
+CROSS   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_oe_tl 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_oe
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_oe
+
+
+Bins
+
+NAME        COUNT    AT LEAST STATUS 
+overrun     338      1               
+sin_overrun 18239955 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_tl
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_tl
+
+
+Bins
+
+NAME    COUNT   AT LEAST STATUS 
+catorce 4040968 1               
+ocho    6102724 1               
+cuatro  3138875 1               
+uno     4957726 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_oe_tl
+
+
+Samples crossed: cp_oe cp_tl
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for x_oe_tl
+
+
+Bins
+
+cp_oe       cp_tl   COUNT   AT LEAST STATUS 
+overrun     catorce 14      1               
+overrun     ocho    134     1               
+overrun     cuatro  33      1               
+overrun     uno     157     1               
+sin_overrun catorce 4040954 1               
+sin_overrun ocho    6102590 1               
+sin_overrun cuatro  3138842 1               
+sin_overrun uno     4957569 1               
+
+
+Group : uart_env_pkg::uart_coverage::cg_modem
+
+===============================================================================
+Group : uart_env_pkg::uart_coverage::cg_modem
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/DUARTE_BARRANTES_RONALD_VeriII26/Proyecto_2/Uart_DUT_Verificacion_funcional_2026/sim/../tb/uart_env/uart_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   uart_env_pkg::uart_coverage::cg_modem
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   8        0         8       100.00  
+
+
+Variables for Group  uart_env_pkg::uart_coverage::cg_modem
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_line  4        0         4       100.00  100  1      1        0                    
+cp_edge  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  uart_env_pkg::uart_coverage::cg_modem
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+x_line_edge 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_line
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_line
+
+
+Bins
+
+NAME COUNT AT LEAST STATUS 
+dcd  2522  1               
+ri   2606  1               
+dsr  2630  1               
+cts  2660  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_edge
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_edge
+
+
+Bins
+
+NAME COUNT AT LEAST STATUS 
+sube 5177  1               
+baja 5241  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross x_line_edge
+
+
+Samples crossed: cp_line cp_edge
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for x_line_edge
+
+
+Bins
+
+cp_line cp_edge COUNT AT LEAST STATUS 
+dcd     sube    1253  1               
+dcd     baja    1269  1               
+ri      sube    1295  1               
+ri      baja    1311  1               
+dsr     sube    1308  1               
+dsr     baja    1322  1               
+cts     sube    1321  1               
+cts     baja    1339  1               
+
+

@@ -1,0 +1,20 @@
+Testbench Group List
+
+Total Groups Coverage Summary 
+SCORE  WEIGHT 
+ 96.83 1      
+
+
+Total groups in report: 9
+-------------------------------------------------------------------------------
+SCORE  WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                     
+ 81.51 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_reg      
+ 90.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_lsr      
+100.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_line_cfg 
+100.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_tx_char  
+100.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_iir(x)   
+100.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_mcr      
+100.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_rx_char  
+100.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_fifo     
+100.00 1      100    1        0            64           64                    uart_env_pkg::uart_coverage::cg_modem    
+
