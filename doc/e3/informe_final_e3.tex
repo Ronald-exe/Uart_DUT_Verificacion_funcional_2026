@@ -1,0 +1,446 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+\usepackage{float}
+\usepackage{array}
+\usepackage{url}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\hyphenation{Wish-bone}
+
+
+\begin{document}
+
+\title{Informe final E3: Verificación del UART 16550 con UVM}
+
+
+\author{Ronald~Esteban~Duarte-Barrantes,~\IEEEmembership{Estudiante,~ITCR}
+        y~Alexander~Sotela-Alvarado,~\IEEEmembership{Estudiante,~ITCR}%
+\thanks{Informe final E3, entregado el 30 de noviembre de 2026.}
+}
+
+
+\markboth{Verificación Funcional de Circuitos Integrados, IIS2026}%
+{Verificación Funcional de Circuitos Integrados}
+
+
+\maketitle
+
+
+\begin{abstract}
+En este informe se presentan los resultados finales de la verificación funcional del UART 16550 de OpenCores por medio de un ambiente en UVM, el cual se terminó sin modificar el RTL del DUT. Se realizó una regresión de 10 casos con una misma prueba base, para un total de 445 pruebas, donde todas pasaron con excepción del caso de lecturas ciegas, el cual falla a propósito debido a que reproduce un BUG. Asimismo, se encontraron y reprodujeron 8 BUG del DUT, los 5 que se contemplaban en el plan de verificación y 3 nuevos. Por otro lado, la cobertura total pasó de 78,81\,\% en el avance E2 a 94,49\,\% en la entrega final, cumpliendo la meta en línea, condición, aserciones y cobertura funcional, mientras que para toggle, FSM y rama se justifica cada uno de los huecos restantes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cobertura, RAL, UART 16550, UVM, verificación funcional.
+\end{IEEEkeywords}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introducción}
+
+\IEEEPARstart{E}{l} UART 16550 es un periférico de comunicación serie asíncrona, el cual se encarga de convertir los datos que recibe de un procesador en tramas serie y viceversa, para esto cuenta con FIFOs de transmisión y recepción, registros de control y de estado, interrupciones y señales de módem \cite{gorban}. En este caso se trabajó con la versión de OpenCores, la cual se conecta al procesador por medio de un bus Wishbone, por lo cual el ambiente de verificación debe manejar tanto el lado del bus como el lado serie y las señales de módem.
+
+Seguidamente, en esta entrega se terminó el ambiente en UVM que se planteó desde el plan de verificación de E1, sin modificar el RTL del DUT, con el fin de cerrar la cobertura y de encontrar los errores que presenta el diseño. Cabe resaltar que el código del ambiente se encuentra en el repositorio de la Sección~\ref{sec:repo}, bajo la etiqueta final.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Plan de verificación actualizado}
+
+El plan de verificación que se entregó en E1 se mantuvo, sin embargo, durante la implementación del ambiente fue necesario realizar algunos cambios, los cuales se describen a continuación.
+
+Primeramente, a la tabla de BUG del plan se le agregaron tres errores nuevos, el BUG-06, en el cual el LSR pierde el aviso de error, el BUG-07, que ocurre cuando se hace un push y un pop a la vez con la FIFO RX vacía, y el BUG-08, en el que el DUT da ack sin realizar el acceso cuando los accesos Wishbone vienen pegados, los cuales se explican en la Sección~\ref{sec:bugs}. Debido a este último, se agregó un knob que define la cantidad mínima de ciclos libres después de cada acceso Wishbone, el cual por defecto es 2, cabe resaltar que con un valor de 0 se reproduce el BUG.
+
+Por otro lado, el reset con tráfico se implementó como un reset al final de la prueba con un carácter TX o RX en camino, el cual se corta en un momento al azar entre el bit de inicio y el primer cuarto del bit de parada, y el caso de reset lo utiliza al 100\,\%. Adicionalmente, se agregaron lecturas de RBR sin revisar el LSR y lecturas al azar de los registros y de los registros de debug. En la Tabla~\ref{tab:knobs} se muestran los knobs correspondientes a estos cambios.
+
+\begin{table}[!htb]
+\centering
+\caption{Knobs agregados respecto al plan}
+\label{tab:knobs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{4.15cm}|L{3.85cm}|}
+\hline
+Knob & Función \\ \hline
+\texttt{+UART\_WB\_IDLE\_MIN} & Ciclos libres mínimos después de cada acceso Wishbone (2 por defecto, con 0 se reproduce el BUG-08) \\ \hline
+\texttt{+UART\_SW\_RST\_PCT} & Reset al final de la prueba con un carácter en camino (100\,\% en el caso \texttt{reset}) \\ \hline
+\texttt{+UART\_SW\_BLIND\_READ\_PCT} & Lecturas de RBR sin revisar el LSR \\ \hline
+\texttt{+UART\_SW\_RAND\_ACCESS\_PCT} & Lecturas al azar de registros y de registros de debug \\ \hline
+\end{tabular}
+\end{table}
+
+En cuanto al RAL, además de la secuencia de reset de hardware se corren las secuencias de bit bash y de acceso, tal y como se explica en la Sección~\ref{sec:ral}. Finalmente, los knobs de reconfiguración con tráfico, \texttt{sel} irregular, error en la segunda parada y error de baudios no se implementaron, por lo cual terminan la prueba con un error fatal si se activan, y quedan como trabajo futuro (Sección~\ref{sec:futuro}).
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Arquitectura del ambiente}
+
+La arquitectura del ambiente es la que se planteó en la sección 9 del plan, con la diferencia de que se agregó un agente de módem y los componentes de cobertura y aserciones que en E2 estaban pendientes. En la Tabla~\ref{tab:arq} se muestran los componentes del ambiente junto con los archivos donde se encuentran, y a continuación se describe cada uno de ellos.
+\newpage
+\begin{table}[!htb]
+\centering
+\caption{Componentes del ambiente y sus archivos}
+\label{tab:arq}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{2.6cm}|L{5.4cm}|}
+\hline
+Componente & Archivos \\ \hline
+Agente Wishbone & \texttt{tb/wb\_agent/} \\ \hline
+Agente serie & \texttt{tb/ser\_agent/} \\ \hline
+Agente de módem & \texttt{tb/modem\_agent/} \\ \hline
+RAL & \texttt{tb/ral/} \\ \hline
+Configuración & \texttt{uart\_env\_cfg.sv} \\ \hline
+Secuencias & \texttt{uart\_main\_vseq.sv}, \texttt{uart\_wb\_seq.sv}, \texttt{uart\_rx\_seq.sv}, \texttt{uart\_hw\_reset\_seq.sv} \\ \hline
+Scoreboard & \texttt{uart\_scoreboard.sv} \\ \hline
+Cobertura funcional & \texttt{uart\_coverage.sv} \\ \hline
+Aserciones & \texttt{tb/uart\_sva.sv} \\ \hline
+Prueba & \texttt{uart\_base\_test.sv} \\ \hline
+Regresión & \texttt{sim/Makefile}, \texttt{sim/args/} \\ \hline
+Curva de cobertura & \texttt{sim/curva\_base.sh} \\ \hline
+Exclusiones & \texttt{sim/exclusiones.el} \\ \hline
+Override de la fábrica & \texttt{tb/wb\_agent/wb\_driver\_log.sv} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Agentes}
+
+El agente Wishbone se encarga de manejar el bus del lado del procesador, su driver es de 32 bits y genera retardos aleatorios entre accesos respetando los ciclos libres mínimos, mientras que su monitor publica cada acceso que observa en el bus. Asimismo, el agente serie cuenta con un driver hacia la entrada serie del DUT, el cual es capaz de inyectar errores de paridad, de trama, break y glitch, y con dos monitores, uno para la salida serie y otro para la entrada serie. Por otro lado, el agente de módem maneja las entradas CTS, DSR, RI y DCD, y su monitor publica cada cambio que se da en ellas.
+
+\subsection{RAL y configuración}
+
+El RAL modela los 12 registros del UART con dos mapas, uno para cada valor de DLAB, ya que este bit cambia el registro al que se accede en las direcciones 0 y 1, además, cuenta con acceso por puerta trasera, el adaptador y un predictor explícito. En cuanto a la configuración, todos los knobs se leen en una sola función y se imprimen junto con su origen, de manera que en el registro de cada prueba se puede revisar con qué valores corrió.
+
+Por otro lado, la configuración de cada prueba se elige con aleatorización restringida, es decir, los objetos de configuración tienen campos \texttt{rand} para el largo del carácter, los bits de parada, la paridad, el divisor, el nivel de disparo y el estilo de servicio, y bloques \texttt{constraint} cuyos pesos y rangos se toman de los knobs. Por ejemplo, el divisor se elige en dos pasos, primero la zona, que puede ser cero, lenta o rápida, con sus respectivos porcentajes, y luego el valor dentro de esa zona, por medio de implicaciones y \texttt{solve...before}, de manera que un peso en 0 elimina esa opción sin necesidad de modificar el código.
+
+\subsection{Secuencias}
+
+Las secuencias se encargan del preámbulo del RAL, de la programación del UART, del tráfico TX y RX en paralelo, el cual se atiende por sondeo o por interrupción, de los cambios en el módem, del break y del reset final.
+
+\subsection{Scoreboard, cobertura y aserciones}
+
+El scoreboard contiene el modelo de referencia de los datos TX y RX, así como de LSR, IIR, MSR, el overrun y el loopback, cabe resaltar que este se alimenta únicamente de los monitores. Por otro lado, la cobertura funcional está compuesta por los 9 covergroups del plan, los cuales corresponden a registros, línea, caracteres TX y RX, LSR, IIR, FIFO, módem y MCR. Adicionalmente, las aserciones son SVA que se conectan al DUT por medio de \texttt{bind}, las cuales revisan el Wishbone, la línea serie, el loopback y los baudios, además de incluir covers para los BUG.
+
+\subsection{Prueba y regresión}
+
+Se utiliza una sola prueba base con un watchdog, la cual se ejecuta con el archivo de argumentos de cada caso, mientras que el Makefile cuenta con un objetivo que corre todos los casos y otro que fusiona la cobertura con URG. Adicionalmente, todos los componentes se crean con la fábrica, por lo cual cualquier pieza se puede sustituir con un plusarg, por ejemplo, con \texttt{+uvm\_set\_type\_override=wb\_driver,\allowbreak wb\_driver\_log} el agente Wishbone usa un driver hijo que imprime cada acceso, sin modificar el agente.
+
+En cuanto al flujo de una transacción, este es el mismo que se planteó en el plan, la secuencia pide un acceso, el driver mueve las señales y los monitores publican lo que observan por su puerto de análisis. De este modo, tanto el predictor del RAL como el scoreboard actualizan su modelo únicamente con lo que vieron los monitores y nunca con lo que pidió la secuencia, esto se debe a que de lo contrario se podrían crear valores esperados falsos.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Resultados de la regresión}
+
+La regresión se corre con el comando \texttt{make regress\_all SEEDS=20}, el cual corre los 9 casos de la lista \texttt{CASES} con 20 semillas cada uno, mientras que la línea base y el caso de reset largo se corren aparte con \texttt{make regress CASE=base SEEDS=200} y \texttt{make regress CASE=reset SEEDS=100}. En la Tabla~\ref{tab:regresion} se muestran los resultados de la corrida final, con lo que ejercita cada caso, la cantidad de semillas que se corrieron y cuántas de ellas pasaron.
+
+\begin{table}[!htb]
+\centering
+\caption{Resultados de la regresión final}
+\label{tab:regresion}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|L{3.3cm}|c|c|}
+\hline
+Caso & Qué ejercita & Semillas & Pasaron \\ \hline
+\texttt{base} & Prueba base, línea base del enunciado & 200 & \textbf{200} \\ \hline
+\texttt{errores} & Errores de paridad, trama, break y glitch en RX & 20 & 20 \\ \hline
+\texttt{loopback} & MCR[4] = 1, lo escrito en THR vuelve a RBR & 20 & 20 \\ \hline
+\texttt{interrupciones} & Servicio por \texttt{int\_o} e IIR, con errores de línea & 20 & 20 \\ \hline
+\texttt{overrun} & Ráfagas RX largas con servicio tardío, FIFO RX llena & 20 & 20 \\ \hline
+\texttt{modem} & Cambios en CTS, DSR, RI y DCD con interrupción de módem & 20 & 20 \\ \hline
+\texttt{modem\_loop} & Módem con loopback & 20 & 20 \\ \hline
+\texttt{linea} & DL = 0, divisores lentos y break TX & 20 & 20 \\ \hline
+\texttt{reset} & Reset con un carácter en camino & 100 & \textbf{100} \\ \hline
+\texttt{ciegas} & Lecturas de RBR sin mirar LSR (reproduce BUG-07) & 5 & \begin{tabular}[c]{@{}c@{}}0\\(esperado)\end{tabular} \\ \hline
+Total & & 445 & 440 \\ \hline
+\end{tabular}
+\end{table}
+
+Como se observa en la Tabla~\ref{tab:regresion}, todos los casos pasan con excepción del caso de lecturas ciegas, el cual falla en las 5 semillas, sin embargo, esto es lo esperado ya que reproduce el BUG-07.
+
+Es importante destacar que cada caso dispensa los BUG que reproduce por medio de un knob del scoreboard (\texttt{+UART\_SCB\_WAIVE\_BUGS}), de esta forma, un BUG que ya se conoce se reporta como \texttt{UVM\_WARNING} y el modelo sigue al RTL, pero si la lista se deja vacía, el mismo caso termina con \texttt{UVM\_ERROR}. En otras palabras, cada BUG se puede reproducir con un solo comando, tal y como se muestra en la Sección~\ref{sec:bugs}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Modelo de registros (RAL)}
+\label{sec:ral}
+
+En el preámbulo de cada prueba se corren las tres secuencias integradas de UVM que pide el enunciado \cite{uvm}, las cuales se muestran en la Tabla~\ref{tab:ral} junto con los registros que revisa cada una. Sin embargo, no todos los registros del UART se pueden revisar con estas secuencias, por lo cual los que no aplican se excluyen en la prueba base con las marcas de exclusión del RAL, cada una con su respectiva razón.
+
+\begin{table}[!htb]
+\centering
+\caption{Secuencias del RAL y registros que revisa cada una}
+\label{tab:ral}
+\footnotesize
+\begin{tabular}{|l|c|}
+\hline
+Secuencia & Registros \\ \hline
+\texttt{uvm\_reg\_hw\_reset\_seq} & LCR, IER, SCR \\ \hline
+\texttt{uvm\_reg\_bit\_bash\_seq} & IER, SCR \\ \hline
+\texttt{uvm\_reg\_access\_seq} & SCR \\ \hline
+\end{tabular}
+\end{table}
+
+Primeramente, la secuencia de reset de hardware revisa el valor de reset de los registros tanto por la puerta delantera como por la trasera, y se aplica a LCR, IER y SCR. Esto se debe a que los demás registros no tienen un valor de reset estable que se pueda leer, ya que las FIFOs, IIR, LSR y MSR cambian solos, o bien dependen de DLAB.
+
+Seguidamente, la secuencia de bit bash escribe y lee cada bit de los registros, y se aplica únicamente a IER y SCR. En el caso de LCR, este se excluye debido a que LCR[6] pone la salida serie en 0 y LCR[7] cambia el mapa de las direcciones 0 y 1, cabe resaltar que LCR igual se revisa en el reset y en cada programación. Por otro lado, FCR es de solo escritura, mientras que RBR/THR, IIR, LSR y MSR son FIFOs o registros volátiles.
+
+Finalmente, la secuencia de acceso compara los accesos por la puerta delantera con los de la puerta trasera, y se aplica solo a SCR, ya que en los demás registros una escritura por la puerta trasera cambiaría el DUT sin que el monitor ni el scoreboard la observen.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Errores encontrados en el DUT}
+\label{sec:bugs}
+
+Durante la verificación se encontraron 8 BUG en el DUT, los cuales se describen a continuación. En la Tabla~\ref{tab:bugs} se muestra el comando que reproduce cada BUG y el resultado que se obtiene, cabe resaltar que todos los comandos se corren en la carpeta de simulación y dejan la lista de dispensados sin el BUG que se quiere observar, de manera que este se reporte como \texttt{UVM\_ERROR}.
+
+\begin{table*}[!t]
+\centering
+\caption{Reproducción de los BUG del DUT}
+\label{tab:bugs}
+\footnotesize
+\begin{tabular}{|c|L{10.2cm}|L{6.0cm}|}
+\hline
+BUG & Comando de reproducción & Resultado \\ \hline
+01 & \texttt{make run CASE=base SEED=1 ARGS="+UART\_SCB\_WAIVE\_BUGS="} & Error \texttt{SCB\_MDM} \\ \hline
+02 & \texttt{make run CASE=modem SEED=1 ARGS="+UART\_SCB\_WAIVE\_BUGS=1,3"} & 250 errores \texttt{SCB\_MSR} \\ \hline
+03 & \texttt{make run CASE=modem SEED=1 ARGS="+UART\_SCB\_WAIVE\_BUGS=1,2"} & 50 errores \texttt{SCB\_MSR} \\ \hline
+04 & \texttt{make run CASE=overrun SEED=1 ARGS="+UART\_SCB\_WAIVE\_BUGS=1"} & 27 overruns y 16 errores \texttt{SCB\_RX\_DATA} \\ \hline
+05 & \texttt{make run CASE=modem\_loop SEED=1 ARGS="+UART\_SCB\_WAIVE\_BUGS=1,2,3"} & 107 errores \texttt{SCB\_MSR} \\ \hline
+06 & \texttt{make run CASE=errores SEED=2 ARGS="+UART\_SCB\_WAIVE\_BUGS=1"} & 4 errores \texttt{SCB\_LSR\_MISS} y el cover \texttt{c\_lsr\_lost} también da 4 \\ \hline
+07 & \texttt{make regress CASE=ciegas SEEDS=5} & Covers \texttt{c\_rx\_push\_pop\_empty} y \texttt{c\_dr\_stuck} \\ \hline
+08 & \texttt{make run CASE=base SEED=26 ARGS="+UART\_WB\_IDLE\_MIN=0"} & Error en \texttt{UART\_DLL} \\ \hline
+\end{tabular}
+\end{table*}
+
+\subsection{BUG contemplados en el plan}
+
+El BUG-01 se encuentra en las salidas de módem, según la especificación, las salidas RTS y DTR son activas en bajo, por lo cual deben ser el complemento de MCR[1] y MCR[0], sin embargo, en el RTL estas salen sin invertir. El BUG-02 se relaciona con el anterior, ya que MSR[7:4] debe ser el complemento de las entradas de módem, las cuales son activas en bajo, pero en el RTL salen sin invertir. En cuanto al BUG-03, el bit TERI (MSR[2]) solo se debe activar con el flanco de bajada de RI, no obstante, en el RTL se activa con cualquier cambio de RI, ya que el delta se calcula con un XOR.
+
+El BUG-04 ocurre con la FIFO RX llena, en este caso, el carácter nuevo se debería perder y marcar el bit OE, sin embargo, en el RTL el carácter nuevo pisa al más viejo. Cabe resaltar que, como se observa en la Tabla~\ref{tab:bugs}, hay menos errores que overruns, esto se debe a que con la FIFO llena todos los caracteres nuevos se escriben en la misma posición, por lo cual el scoreboard observa un dato equivocado por cada episodio de FIFO llena y no por cada overrun. Por último, en el BUG-05, los deltas de MSR en modo loopback deberían seguir al MCR, pero en el RTL siguen a los pines externos, esto se debe a que los deltas se calculan con los pines y no con las señales internas que siguen al MCR en loopback.
+
+\subsection{BUG nuevos}
+
+Los BUG-06, 07 y 08 no se contemplaban en el plan y se encontraron durante esta entrega. El BUG-06 se presenta en los bits de error del LSR, según la especificación, PE, FE y BI deben quedar en 1 mientras el carácter con error se encuentre al frente de la FIFO, sin embargo, si la lectura de LSR coincide con el ciclo en que llega el error, el borrado gana y el aviso se pierde. Este se encontró con el chequeo B del scoreboard, el cual detecta un error que nunca se vio en LSR antes de leer el dato, y para confirmarlo sin depender del scoreboard se agregó un cover sobre las señales internas del DUT, el cual coincidió con los avisos perdidos en 20 de 20 semillas.
+
+En cuanto al BUG-07, una lectura de RBR y la llegada de un carácter en el mismo ciclo no deberían perder datos, no obstante, con la FIFO RX vacía, el push y el pop a la vez pierden el carácter y DR queda en 1. Este apareció al agregar las lecturas ciegas, ya que una semilla se quedaba con DR = 1 y la FIFO vacía, por lo cual se dejó en un caso aparte que se espera que falle.
+
+Finalmente, el BUG-08 se da en la interfaz Wishbone, donde un acceso que recibe ack se debería completar, sin embargo, si el acceso empieza 1 ciclo o menos después del anterior, el DUT da ack con la señal interna \texttt{wre} en 0 y no escribe ni lee. Este apareció en una corrida de regresión, cuando la relectura de DLL en la programación devolvió 0, y al revisar ciclo a ciclo con la consola de VCS se observó que la escritura de LCR recibió ack, pero la habilitación de escritura hacia los registros nunca subió. Esto se debe a que \texttt{wre} solo vuelve a 1 cuando la máquina de estados del Wishbone pasa un ciclo en reposo sin acceso. Cabe resaltar que con 0 ciclos libres el BUG aparece en las semillas 26 y 34 de las primeras 58 revisadas.
+
+En cuanto a la corrección, la recomendación para cada BUG es corregir el RTL para que cumpla con el comportamiento esperado, mientras que para el BUG-08 se recomienda poner \texttt{wre} en 1 al volver al estado 0, o bien no dar ack mientras \texttt{wre} sea 0.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Cobertura y cierre}
+
+\subsection{Cobertura final}
+
+En la Tabla~\ref{tab:resumen} se muestra la cobertura fusionada con URG de la entrega final, con las exclusiones justificadas aplicadas, comparada con la del avance E2 y con la meta del enunciado.
+
+\begin{table}[!htb]
+\centering
+\caption{Cobertura fusionada con URG en el avance E2 y en la entrega final (\%)}
+\label{tab:resumen}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Métrica &
+  \begin{tabular}[c]{@{}c@{}}E2\\(20 semillas)\end{tabular} &
+  \begin{tabular}[c]{@{}c@{}}Final\\(445 pruebas)\end{tabular} &
+  Meta \\ \hline
+Total      & 78,81 & \textbf{94,49} &    \\ \hline
+Línea      & 94,09 & \textbf{97,97} & 95 \\ \hline
+Condición  & 73,26 & \textbf{95,43} & 95 \\ \hline
+Toggle     & 61,90 & 92,77          & 95 \\ \hline
+FSM        & 58,97 & 84,21          & 95 \\ \hline
+Rama       & 84,66 & 94,23          & 95 \\ \hline
+Aserciones & --    & \textbf{100}   &    \\ \hline
+Funcional  & --    & \textbf{96,83} & 95 \\ \hline
+\end{tabular}
+\end{table}
+
+Como se observa en la Tabla~\ref{tab:resumen}, se cumple la meta en línea, condición, aserciones y cobertura funcional, sin embargo, toggle, FSM y rama quedan por debajo del 95\,\%, por lo cual en la Sección~\ref{sec:huecos} se explica cada hueco con su categoría y lo que haría falta para cubrirlo.
+
+\subsection{Curva de la línea base}
+
+La línea base se corrió con 200 semillas del caso base, y la curva se obtuvo con un script que le pide a URG un reporte con solo las primeras N pruebas, sin necesidad de volver a simular. En la Tabla~\ref{tab:curva} y en la Fig.~\ref{fig:curva} se muestran los resultados obtenidos.
+
+\begin{table}[!htb]
+\centering
+\caption{Cobertura del caso base contra el número de semillas N, con exclusiones (\%)}
+\label{tab:curva}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+N          & 1     & 5     & 10    & 20    & 50    & 100   & 200   \\ \hline
+Total      & 65,11 & 70,89 & 71,54 & 72,93 & 74,13 & 74,19 & 74,19 \\ \hline
+Línea      & 84,10 & 88,72 & 89,46 & 90,94 & 95,38 & 95,38 & 95,38 \\ \hline
+Condición  & 69,86 & 72,60 & 72,60 & 72,60 & 73,06 & 73,06 & 73,06 \\ \hline
+Toggle     & 68,25 & 71,70 & 71,74 & 72,75 & 73,76 & 73,76 & 73,76 \\ \hline
+FSM        & 55,26 & 60,53 & 60,53 & 60,53 & 60,53 & 60,53 & 60,53 \\ \hline
+Rama       & 75,00 & 82,37 & 83,65 & 85,90 & 87,18 & 87,18 & 87,18 \\ \hline
+Aserciones & 64,71 & 64,71 & 64,71 & 64,71 & 64,71 & 64,71 & 64,71 \\ \hline
+Funcional  & 38,59 & 55,59 & 58,12 & 63,08 & 64,31 & 64,70 & 64,70 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=6cm, xmode=log, log basis x=10,
+  xlabel={Semillas del caso base}, ylabel={Cobertura (\%)},
+  xtick={1,5,10,20,50,100,200}, xticklabels={1,5,10,20,50,100,200},
+  ymin=30, ymax=100, grid=major, legend cell align=left,
+  legend style={at={(0.5,-0.3)}, anchor=north, font=\footnotesize},
+  tick label style={font=\footnotesize},
+  label style={font=\footnotesize}]
+\addplot[mark=*, thick] coordinates {(1,65.11) (5,70.89) (10,71.54) (20,72.93) (50,74.13) (100,74.19) (200,74.19)};
+\addlegendentry{Total (base)}
+\addplot[mark=square*, thick, dashed] coordinates {(1,38.59) (5,55.59) (10,58.12) (20,63.08) (50,64.31) (100,64.70) (200,64.70)};
+\addlegendentry{Funcional (base)}
+\addplot[gray, thick, domain=1:200, samples=2] {94.49};
+\addlegendentry{Total con todos los casos (94,49\,\%)}
+\end{axis}
+\end{tikzpicture}
+\caption{Curva de cobertura de la línea base contra el número de semillas}
+\label{fig:curva}
+\end{figure}
+
+Como se observa en la Fig.~\ref{fig:curva}, la cobertura sube rápido con las primeras 20 semillas y después se aplana, a partir de 50 semillas ya casi no cambia y de 100 a 200 no sube nada. Esto se debe a que el caso base deja apagados los errores de línea, el loopback, las interrupciones, el módem y el reset, por lo cual nunca ejercita esas partes del DUT, sin importar cuántas semillas se corran. De este modo, las aserciones y la FSM se quedan fijas, como se puede notar en la Tabla~\ref{tab:curva}, y para pasar de 74\,\% a 94\,\% fueron necesarios los casos dirigidos de la Tabla~\ref{tab:regresion}.
+
+\subsection{Exclusiones}
+
+Las exclusiones se hicieron en Verdi sobre la base fusionada y se guardaron en un archivo que se aplica con URG al fusionar la cobertura, en la Tabla~\ref{tab:excl} se muestra cada elemento excluido junto con la evidencia de que se puede excluir. Es importante destacar que solo se excluyó código del DUT que el RTL demuestra que es imposible de alcanzar y código que no pertenece al DUT, además, cada elemento tiene su comentario en el archivo.
+
+\begin{table}[!htb]
+\centering
+\caption{Exclusiones aplicadas}
+\label{tab:excl}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{4.3cm}|L{3.7cm}|}
+\hline
+Elemento excluido & Evidencia \\ \hline
+\texttt{uart\_wb}: estado 3 y transición 3$\rightarrow$0 de \texttt{wbstate} & \texttt{grep -n wbstate rtl/uart\_wb.v} \\ \hline
+\texttt{uart\_wb}: \texttt{MISSING\_DEFAULT} de \texttt{case (wbstate)} & El \texttt{case} cubre los 4 valores de 2 bits \\ \hline
+\texttt{u\_sva}: toggle de \texttt{dl}, \texttt{mcr}, \texttt{wb\_adr\_i} y \texttt{wb\_dat\_i} & Módulo del testbench conectado con \texttt{bind} \\ \hline
+\texttt{cg\_iir}: bin timeout $\times$ nivel 1 & \texttt{uart\_regs.v}, líneas 867 a 874 \\ \hline
+\end{tabular}
+\end{table}
+
+Primeramente, en la máquina de estados del Wishbone se excluyó el estado 3 y la transición de 3 a 0, ya que las únicas asignaciones de esta máquina escriben 0, 1 o 2, por lo cual nunca llega a 3. Asimismo, se excluyó el default faltante de su \texttt{case}, debido a que este cubre los 4 valores de 2 bits, por lo que el default solo se daría con X o Z, y el reset lo pone en 0.
+
+Por otro lado, se excluyó el toggle de los puertos del módulo de aserciones, esto se debe a que este módulo es parte del testbench y se conecta con \texttt{bind} dentro del DUT, por lo cual sus puertos son copias de cables del DUT que ya se cuentan en su propio módulo. Finalmente, en el covergroup de IIR se excluyó el bin de timeout con nivel 1, ya que con nivel 1 RDA está activo siempre que hay un dato y el RTL revisa RDA antes que timeout, cabe resaltar que el bin de RDA con nivel 1 tiene 4365 aciertos.
+
+En otras palabras, no se excluyó nada que se pueda alcanzar, por ejemplo, la transición de 1 a 0 de la máquina del Wishbone se mantiene como hueco, ya que sí ocurre con un reset en medio de un acceso.
+
+\subsection{Análisis de huecos}
+\label{sec:huecos}
+
+Los huecos que quedan después de las exclusiones se clasificaron según las categorías del enunciado, las cuales son (a) baja probabilidad, que se cubre con un archivo de argumentos nuevo, (b) falta de estímulo, (c) inalcanzable y (d) bloqueado por un BUG. En la Tabla~\ref{tab:huecos} se muestra cada hueco con su categoría y lo que haría falta para cubrirlo.
+
+\begin{table}[!htb]
+\centering
+\caption{Huecos de cobertura restantes}
+\label{tab:huecos}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{3.8cm}|c|L{3.6cm}|}
+\hline
+Hueco & Cat. & Cómo cubrirlo \\ \hline
+FSM del receptor y del transmisor: salidas a reposo que ocurren después del primer cuarto de la parada & b & Reset en cualquier punto del carácter, contando en el scoreboard el carácter cortado \\ \hline
+Receptor: \texttt{sr\_push}$\rightarrow$\texttt{sr\_rec\_start} & a & Caso con silencio 0 entre caracteres \\ \hline
+\texttt{wbstate}: 1$\rightarrow$0 & b & Reset asíncrono al azar durante el tráfico \\ \hline
+Toggle de \texttt{dl[15:6]} & b & Caso con divisores grandes y pocos caracteres \\ \hline
+\texttt{uart\_wb}: default de \texttt{case (wb\_sel\_is)}; bin \texttt{cp\_sel.raro} & b & Implementar \texttt{sel} irregular (\texttt{+UART\_WB\_SEL\_ODD\_PCT}) \\ \hline
+\texttt{uart\_tfifo}: escritura con la FIFO TX llena & b & Ráfaga TX sin esperar THRE \\ \hline
+\texttt{uart\_sync\_flops}: rama y toggle de \texttt{stage1\_rst\_i} y \texttt{stage1\_clk\_en\_i} & c & Inalcanzable (constantes en \texttt{uart\_regs.v:386}); no se alcanzó a excluir \\ \hline
+\texttt{cg\_reg}: \texttt{cp\_gap} pegado y uno & d & Con \texttt{+UART\_WB\_IDLE\_MIN=0}, que reproduce el BUG \\ \hline
+\texttt{cg\_reg}: escribir LSR y MSR & b & Escribirlos y revisar que no cambian \\ \hline
+\texttt{cg\_reg} y \texttt{cg\_lsr}: accesos con DLAB = 1 a otros registros y LSR con DLAB = 1 (AMB-14) & b & Leer registros al azar mientras DLAB = 1 \\ \hline
+\end{tabular}
+\end{table}
+
+En cuanto a la categoría b, las salidas a reposo que faltan en las FSM del receptor y del transmisor solo ocurren con un reset después del primer cuarto del bit de parada, sin embargo, el reset final llega a lo sumo hasta ese punto para que el monitor no publique el carácter cortado. De manera similar, la transición de 1 a 0 de la máquina del Wishbone requiere un reset en medio de un acceso, el cual tampoco se aplica durante el tráfico.
+
+Por otro lado, el toggle de los bits altos del divisor no se cubre debido a que los divisores llegan hasta 40, para que la simulación no tarde horas, mientras que el default del \texttt{case} de selección de bytes y su bin de cobertura no se cubren ya que el knob de \texttt{sel} irregular no está implementado. Asimismo, la escritura con la FIFO TX llena no ocurre debido a que las ráfagas TX esperan a que haya espacio y nunca escriben 17 o más caracteres seguidos. Adicionalmente, LSR y MSR son de solo lectura y no se escriben, y DLAB = 1 solo dura lo que tarda la programación de DL, por lo cual no se dan accesos a otros registros ni lecturas de LSR con DLAB = 1.
+
+En cuanto a la categoría a, se tiene una transición del receptor que requiere que un carácter inicie justo al terminar la parada del carácter anterior, sin silencio entre ambos. Por otro lado, en la categoría c se encuentran la rama y el toggle de dos entradas del sincronizador, las cuales son inalcanzables ya que están conectadas a constantes en el RTL, sin embargo, no se alcanzaron a excluir. Finalmente, en la categoría d se encuentran los bins de accesos pegados del covergroup de registros, los cuales no se cubren debido a que el driver deja 2 ciclos libres por el BUG-08.
+
+Como se puede observar, la mayoría de los huecos son de categoría b, es decir, estímulos concretos que no se alcanzaron a implementar, y ninguno se puede cubrir corriendo más semillas, lo cual coincide con el comportamiento de la curva de la Fig.~\ref{fig:curva}. Es importante destacar que el hueco de los accesos pegados muestra la relación que existe entre la cobertura y los BUG, ya que el estímulo que lo cubre es justamente el que hace fallar al DUT.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Limitaciones y trabajo futuro}
+\label{sec:futuro}
+
+En cuanto a las limitaciones del ambiente, la reconfiguración con tráfico, el \texttt{sel} irregular, el error en la segunda parada y el error de baudios quedaron sin implementar, por lo cual sus knobs terminan con un error fatal si se activan, para que una prueba no los salte en silencio. Asimismo, el reset con tráfico se realiza una sola vez al final de la prueba y no como un reset asíncrono al azar en cualquier momento.
+
+Por otro lado, no se cuenta con un monitor dedicado que compare la salida de interrupción ciclo a ciclo contra IER e IIR, en este caso, las interrupciones se revisan con el chequeo de IIR del scoreboard y con el servicio por interrupción, el cual se quedaría esperando si la interrupción no subiera. Como trabajo futuro, se plantea implementar los estímulos de la Tabla~\ref{tab:huecos} para cubrir los huecos restantes.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Distribución del trabajo}
+
+El grupo quedó con dos integrantes, y en esta entrega el trabajo se distribuyó de la siguiente manera:
+
+\begin{itemize}
+\item \textbf{Ronald Duarte:}
+  \begin{itemize}
+  \item Reescribió y simplificó el ambiente: configuración, secuencias, scoreboard con los modelos de LSR, IIR y MSR, cobertura, aserciones, preámbulo del RAL y reset con tráfico.
+  \item Encontró y reprodujo los BUG.
+  \item Corrió la regresión, la cobertura y las exclusiones.
+  \end{itemize}
+\item \textbf{Alexander Sotela} (quien no llevaba el curso):
+  \begin{itemize}
+  \item Agente de módem.
+  \item Glitch en el agente serie.
+  \item Objetivo de regresión completa del Makefile.
+  \end{itemize}
+
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusiones}
+
+\begin{itemize}
+
+\item La regresión final pasa 440 de 440 pruebas, mientras que el caso de lecturas ciegas falla a propósito ya que reproduce el BUG-07.
+\item Se encontraron 8 BUG en el DUT, 3 de ellos nuevos, y cada uno se puede reproducir con un solo comando.
+\item La cobertura total pasó de 78,81\,\% en E2 a 94,49\,\%, y la cobertura funcional quedó en 96,83\,\%.
+\item Se cumple la meta en línea, condición, aserciones y cobertura funcional, mientras que toggle, FSM y rama quedan en 92,77\,\%, 84,21\,\% y 94,23\,\%.
+\item La línea base se satura en 74\,\% después de unas 50 semillas, por lo cual los casos dirigidos son los que llevan la cobertura a 94\,\%.
+\item Solo se excluyó lo inalcanzable y lo que no pertenece al DUT, mientras que los demás huecos se justifican con su categoría.
+
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Repositorio}
+\label{sec:repo}
+
+El código del ambiente de verificación, junto con los archivos de la regresión, la cobertura y las exclusiones, se encuentra en el siguiente repositorio, bajo la etiqueta final:
+
+\url{https://github.com/Ronald-exe/Uart_DUT_Verificacion_funcional_2026}
+
+
+\begin{thebibliography}{1}
+
+\bibitem{gorban}
+J.~Gorban, \emph{UART IP Core Specification}, Rev.~0.6, OpenCores, 2002.
+
+\bibitem{uvm}
+\emph{IEEE Standard for Universal Verification Methodology Language Reference Manual}, IEEE Std 1800.2-2020, 2020.
+
+\end{thebibliography}
+
+
+\end{document}
