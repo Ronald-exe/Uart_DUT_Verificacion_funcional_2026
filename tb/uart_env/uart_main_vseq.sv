@@ -126,34 +126,27 @@ class uart_main_vseq extends uvm_sequence;
   //Configura el UART: elige un formato y lo deja fijo toda la corrida
   //cambiarlo a la mitad de un caracter necesita mas manejo en el driver, los monitores y el scoreboard (eso es E3)
   task program_uart();
-    int unsigned mode;
-    int unsigned pick;
     bit [7:0] result;
     bit [7:0] fcr;
     bit [7:0] ier;
     bit [7:0] mcr;
-    //1. LCR: largo y bits de parada se eligen con sus pesos, asi para quitar un formato basta con poner su peso en 0
-    active_lcr = cfg.choose_weight(cfg.line.wls_w) |
-                 (cfg.choose_weight(cfg.line.stb_w) << 2);
+    //0. Aleatorizacion restringida: randomize() elige los campos rand respetando las restricciones de cada cfg
+    //(pesos y limites de los knobs). Si no encuentra solucion devuelve 0, por eso se revisa y se para la prueba
+    if (!cfg.line.randomize() || !cfg.ctrl.randomize() || !cfg.sw.randomize())
+      `uvm_fatal("UART_RAND", "randomize() no encontro solucion: revisar los knobs de linea, FCR o servicio")
+    //1. LCR: largo, bits de parada y paridad ya vienen elegidos (c_wls, c_stb y c_par)
+    active_lcr = cfg.line.wls | (cfg.line.stb << 2);
     //paridad: 0 ninguna, 1 impar, 2 par, 3 stick 1, 4 stick 0 (bits PEN, EPS y SP de LCR)
-    mode = cfg.choose_weight(cfg.line.par_w);
-    case (mode)
+    case (cfg.line.par)
       1: active_lcr |= 8'h08;
       2: active_lcr |= 8'h18;
       3: active_lcr |= 8'h28;
       4: active_lcr |= 8'h38;
     endcase
-    //2. DL: primero se elige la zona (cero, lenta o rapida) y despues el valor dentro de ella
-    //asi la zona rapida sale casi siempre sin quitar los divisores grandes
-    pick = $urandom_range(99, 0);
-    if (pick < cfg.line.dl_zero_pct)
-      active_dl = 0;
-    else if (pick < cfg.line.dl_zero_pct + cfg.line.dl_tail_pct)
-      active_dl = $urandom_range(cfg.line.dl_max, cfg.line.dl_fast_max + 1);
-    else
-      active_dl = $urandom_range(cfg.line.dl_fast_max, 1);
-    //3. FCR: nivel de disparo con sus pesos, y a veces limpiar las FIFOs (solo aqui, antes del trafico, asi no se pierde nada esperado)
-    fcr = (cfg.choose_weight(cfg.ctrl.tl_w) << 6) | 8'h01;
+    //2. DL: ya viene elegido (c_dl_zone y c_dl): primero la zona (cero, lenta o rapida) y despues el valor
+    active_dl = cfg.line.dl;
+    //3. FCR: nivel de disparo ya elegido (c_tl), y a veces limpiar las FIFOs (solo aqui, antes del trafico, asi no se pierde nada esperado)
+    fcr = (cfg.ctrl.tl << 6) | 8'h01;
     if ($urandom_range(99, 0) < cfg.ctrl.fcr_clear_pct)
       fcr |= $urandom_range(3, 1) << 1;
     //4. IER y MCR: cada bit se sortea por separado con su propio porcentaje
@@ -171,7 +164,7 @@ class uart_main_vseq extends uvm_sequence;
     //estilo de servicio con sus pesos [interrupcion, sondeo]
     //por interrupcion el software solo lee cuando int_o pide atencion, por eso necesita IER[0] (dato disponible y timeout)
     //si no, los caracteres nunca avisarian y el servicio se quedaria esperando
-    active_irq = (cfg.choose_weight(cfg.sw.mode_w) == 0);
+    active_irq = cfg.sw.irq;   //ya elegido (c_irq)
     if (active_irq)
       ier[0] = 1;
 

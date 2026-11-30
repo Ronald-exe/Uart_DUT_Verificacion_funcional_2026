@@ -28,6 +28,29 @@ class uart_line_cfg extends uvm_object;
   int unsigned stb_w[] = '{1,1};         //parada: 1 bit, o 1.5/2 bits
   int unsigned par_w[] = '{1,1,1,1,1};   //paridad: ninguna, impar, par, stick 1 y stick 0
 
+  //Valores que se eligen al azar con randomize() en program_uart (aleatorizacion restringida)
+  //los knobs de arriba no son rand: son los limites y pesos que usan las restricciones
+  rand bit [1:0]  wls;              //largo: 0 = 5 bits ... 3 = 8 bits (LCR[1:0])
+  rand bit        stb;              //bits de parada: 0 = 1 bit, 1 = 1.5 o 2 bits (LCR[2])
+  rand bit [2:0]  par;              //paridad: 0 ninguna, 1 impar, 2 par, 3 stick 1, 4 stick 0
+  rand bit [1:0]  dl_zone;          //zona del divisor: 0 = cero, 1 = lenta (la cola), 2 = rapida
+  rand bit [15:0] dl;               //divisor
+
+  //Restricciones: cada una toma sus pesos o limites de los knobs, nunca numeros fijos
+  //dist reparte la probabilidad segun los pesos (:= le da el peso a cada valor), un peso en 0 quita esa opcion
+  constraint c_wls { wls dist {0 := wls_w[0], 1 := wls_w[1], 2 := wls_w[2], 3 := wls_w[3]}; }
+  constraint c_stb { stb dist {0 := stb_w[0], 1 := stb_w[1]}; }
+  constraint c_par { par dist {0 := par_w[0], 1 := par_w[1], 2 := par_w[2], 3 := par_w[3], 4 := par_w[4]}; }
+  //DL en dos pasos: primero la zona con sus porcentajes y despues el valor dentro de esa zona
+  //solve...before le dice al solver que elija la zona primero, asi los porcentajes se respetan
+  constraint c_dl_zone { dl_zone dist {0 := dl_zero_pct, 1 := dl_tail_pct, 2 := 100 - dl_zero_pct - dl_tail_pct}; }
+  constraint c_dl {
+    (dl_zone == 0) -> (dl == 0);
+    (dl_zone == 1) -> (dl inside {[dl_fast_max + 1 : dl_max]});
+    (dl_zone == 2) -> (dl inside {[1 : dl_fast_max]});
+    solve dl_zone before dl;
+  }
+
   //Se crea el constructor, como es objeto no lleva parent
   function new(string name = "uart_line_cfg");
     super.new(name);
@@ -48,6 +71,10 @@ class uart_ctrl_cfg extends uvm_object;
   //IER y MCR usan un porcentaje por bit, cada bit se sortea solo, por eso no tienen que sumar 100
   int unsigned ier_bit_pct[] = '{50,50,50,50};
   int unsigned mcr_bit_pct[] = '{50,50,50,50};
+
+  //Nivel de disparo elegido con randomize(): 0 = 1, 1 = 4, 2 = 8 y 3 = 14 caracteres (FCR[7:6])
+  rand bit [1:0] tl;
+  constraint c_tl { tl dist {0 := tl_w[0], 1 := tl_w[1], 2 := tl_w[2], 3 := tl_w[3]}; }
 
   //Se crea el constructor
   function new(string name = "uart_ctrl_cfg");
@@ -81,6 +108,10 @@ class uart_sw_cfg extends uvm_object;
   int unsigned rst_pct = 1;          //porcentaje de reset con trafico
   //pesos del estilo de servicio: [interrupcion, sondeo], se elige uno por corrida en program_uart
   int unsigned mode_w[] = '{1,1};
+
+  //Estilo de servicio elegido con randomize(): 1 = por interrupcion, 0 = por sondeo
+  rand bit irq;
+  constraint c_irq { irq dist {1 := mode_w[0], 0 := mode_w[1]}; }
 
   //Se crea el constructor
   function new(string name = "uart_sw_cfg");
@@ -304,6 +335,7 @@ class uart_env_cfg extends uvm_object;
     require(sw.service_delay_min <= sw.service_delay_max, "Retraso de servicio: MIN mayor que MAX");
     require((line.dl_fast_max > 0) && (line.dl_fast_max <= line.dl_max) && (line.dl_max <= 65535), "Rango DL invalido");
     require(line.dl_zero_pct + line.dl_tail_pct <= 100, "Los porcentajes de DL suman mas de 100");
+    require((line.dl_tail_pct == 0) || (line.dl_fast_max < line.dl_max), "Hay cola de DL pero DL_MAX no es mayor que DL_FAST_MAX");
     require((line.bc_pct <= 100) && (ctrl.fcr_clear_pct <= 100) && (ctrl.loop_pct <= 100), "Porcentaje de linea o control mayor que 100");
     require((sw.blind_read_pct <= 100) && (sw.rand_access_pct <= 100) &&
             (sw.recfg_pct <= 100) && (sw.rst_pct <= 100), "Porcentaje de software mayor que 100");
@@ -321,24 +353,6 @@ class uart_env_cfg extends uvm_object;
     unsupported(wb.sel_odd_pct, "Seleccion WB irregular");
     unsupported(ser_stop2_err_pct, "Inyeccion STOP2");
     unsupported(ser_baud_err_pct, "Desajuste de baud");
-  endfunction
-
-  //Elige una opcion segun sus pesos, ej. pesos {1,1,2} dan 25 %, 25 % y 50 %
-  //se sortea un numero entre 0 y la suma de los pesos y se le va restando cada peso hasta que cae dentro de uno
-  //un peso en 0 nunca sale, y la suma nunca es 0 porque ya se reviso en read_vector
-  function int unsigned choose_weight(int unsigned weights[]);
-    int unsigned sum;
-    int unsigned pick;
-    sum = 0;
-    foreach (weights[i])
-      sum += weights[i];
-    pick = $urandom_range(sum - 1, 0);
-    foreach (weights[i]) begin
-      if (pick < weights[i])
-        return i;
-      pick -= weights[i];
-    end
-    return 0;
   endfunction
 
 endclass : uart_env_cfg
