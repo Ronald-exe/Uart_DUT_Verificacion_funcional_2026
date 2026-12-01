@@ -82,7 +82,7 @@ En cuanto al RAL, además de la secuencia de reset de hardware se corren las sec
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Arquitectura del ambiente}
 
-La arquitectura del ambiente es la que se planteó en la sección 9 del plan, con la diferencia de que se agregó un agente de módem y los componentes de cobertura y aserciones que en E2 estaban pendientes. En la Tabla~\ref{tab:arq} se muestran los componentes del ambiente junto con los archivos donde se encuentran, y a continuación se describe cada uno de ellos.
+La arquitectura del ambiente es la que se planteó en la sección 9 del plan, con la diferencia de que no se implementó el monitor de interrupción, ya que su función la cubren el chequeo de IIR del scoreboard y el servicio por interrupción, mientras que el agente de módem, la cobertura y las aserciones pendientes de E2 se completaron en esta entrega. En la Tabla~\ref{tab:arq} se muestran los componentes del ambiente junto con los archivos donde se encuentran, y a continuación se describe cada uno de ellos.
 \newpage
 \begin{table}[!htb]
 \centering
